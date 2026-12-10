@@ -1,0 +1,2521 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d12;
+    color: #eafff5;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard {
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #101922;
+    border-right: 1px solid #00e69a;
+    padding: 25px 15px;
+    z-index: 100;
+}
+
+.sidebar h2 {
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.sidebar h2 span {
+    color: #00e69a;
+}
+
+.system-label {
+    color: #8ca99b;
+    font-size: 10px;
+    text-align: center;
+    margin: 10px 0 35px;
+}
+
+.sidebar nav a {
+    display: block;
+    text-decoration: none;
+    color: #c5d8d0;
+    padding: 14px 12px;
+    margin: 6px 0;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.sidebar nav a:hover {
+    background: #18352c;
+    color: #00e69a;
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 20px;
+    font-size: 10px;
+    color: #71877d;
+}
+
+/* OVERLAY */
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 240px;
+    padding: 25px;
+    min-height: 100vh;
+}
+
+.topbar {
+    background: #101922;
+    padding: 20px;
+    border-bottom: 2px solid #00e69a;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.topbar h3 {
+    flex: 1;
+}
+
+.topbar span {
+    color: #00e69a;
+    font-size: 12px;
+}
+
+/* MENU BUTTON */
+
+.menu-toggle {
+    background: #18352c;
+    border: 1px solid #00e69a;
+    color: #00e69a;
+    padding: 8px 13px;
+    font-size: 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* WELCOME */
+
+.welcome {
+    background: #101b22;
+    border: 1px solid #36594c;
+    border-radius: 12px;
+    padding: 40px 25px;
+    margin: 35px 0;
+}
+
+.welcome h1 {
+    color: #00e69a;
+    margin: 12px 0;
+    font-size: 32px;
+}
+
+.welcome p {
+    color: #b4c9bf;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #101b22;
+    border: 1px solid #254b3c;
+    border-radius: 12px;
+    padding: 28px 20px;
+}
+
+.card h3 {
+    color: #00e69a;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #a8b9b1;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #00e69a;
+    padding: 30px 10px;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 250px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .dashboard.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 90;
+        display: none;
+    }
+
+    .dashboard.sidebar-open .sidebar-overlay {
+        display: block;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 12px;
+    }
+
+    .topbar {
+        padding: 15px 10px;
+        gap: 10px;
+    }
+
+    .topbar h3 {
+        font-size: 16px;
+    }
+
+    .topbar span {
+        font-size: 10px;
+    }
+
+    .menu-toggle {
+        font-size: 21px;
+        padding: 7px 12px;
+    }
+
+    .welcome {
+        padding: 25px 15px;
+        margin: 20px 0;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .card {
+        padding: 22px 16px;
+    }
+}
+
+/* SYSTEM OVERVIEW */
+
+.section-heading {
+    margin: 35px 0 18px;
+}
+
+.section-heading h2 {
+    color: #00e69a;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #8ca99b;
+    font-size: 13px;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.overview-card {
+    background: #101b22;
+    border: 1px solid #254b3c;
+    border-radius: 12px;
+    padding: 22px 15px;
+}
+
+.overview-card > p {
+    color: #8ca99b;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.overview-card h2 {
+    color: #00e69a;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.overview-card span {
+    color: #9aaca5;
+    font-size: 12px;
+}
+
+.overview-card .status-online {
+    color: #00e69a;
+}
+
+@media (max-width: 700px) {
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overview-card {
+        padding: 20px;
+    }
+}
+
+/* RECENT ACTIVITY */
+
+.activity-panel {
+    background: #101b22;
+    border: 1px solid #254b3c;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 15px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 17px 5px;
+    border-bottom: 1px solid #20352e;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-dot {
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    background: #00e69a;
+    border-radius: 50%;
+    margin-top: 5px;
+    box-shadow: 0 0 10px #00e69a;
+}
+
+.activity-item h4 {
+    color: #eafff5;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.activity-item p {
+    color: #8ca99b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* MY PROFILE MODULE */
+
+.profile-panel {
+    background: #101b22;
+    border: 1px solid #254b3c;
+    border-radius: 14px;
+    padding: 25px;
+    margin-top: 15px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #254b3c;
+}
+
+.profile-avatar {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    border-radius: 50%;
+    background: #18352c;
+    border: 2px solid #00e69a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00e69a;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.profile-info h2 {
+    color: #00e69a;
+    margin-bottom: 8px;
+}
+
+.profile-info p {
+    color: #a8b9b1;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.profile-status {
+    color: #00e69a;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.profile-about {
+    padding: 22px 0;
+}
+
+.profile-about h3,
+.profile-skills h3 {
+    color: #00e69a;
+    margin-bottom: 12px;
+}
+
+.profile-about p {
+    color: #a8b9b1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tags span {
+    background: #18352c;
+    border: 1px solid #28664d;
+    color: #00e69a;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+@media (max-width: 450px) {
+    .profile-panel {
+        padding: 18px;
+    }
+
+    .profile-header {
+        gap: 12px;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+    }
+
+    .profile-info h2 {
+        font-size: 18px;
+    }
+}
+/* PAGE NAVIGATION */
+.page-view {
+    display: none;
+}
+
+.page-view.active {
+    display: block;
+}
+/* =================================
+   MY PROJECTS DESIGN
+================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.project-card {
+    background: #101b22;
+    border: 1px solid #254b3c;
+    border-radius: 14px;
+    padding: 24px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    border-color: #00e69a;
+    transform: translateY(-4px);
+}
+
+.project-status {
+    display: inline-block;
+    color: #00e69a;
+    background: #18352c;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    color: #eafff5;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: #8ca99b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-tech span {
+    color: #00e69a;
+    background: #18352c;
+    border: 1px solid #28664d;
+    padding: 7px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =================================
+   PROGRAMMING LAB DESIGN
+================================= */
+
+#programmingPage .project-card {
+    min-height: 190px;
+}
+
+#programmingPage .project-card h3 {
+    color: #00e69a;
+}
+
+#programmingPage .project-status {
+    letter-spacing: 1px;
+}
+
+#programmingPage .project-card:hover {
+    box-shadow: 0 0 15px rgba(0, 230, 154, 0.12);
+}
+
+/* =================================
+   CYBERNAUT FUTURISTIC HOMEPAGE
+================================= */
+
+body {
+    background-color: #05090d;
+    background-image:
+        linear-gradient(rgba(0,230,154,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,230,154,0.035) 1px, transparent 1px);
+    background-size: 35px 35px;
+}
+
+.main-content {
+    background: transparent;
+}
+
+.topbar {
+    background: rgba(8, 18, 22, 0.92);
+    border-bottom: 1px solid #174b39;
+    backdrop-filter: blur(10px);
+}
+
+.sidebar h2 {
+    color: #eafff5;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(0,230,154,0.4);
+}
+
+.sidebar h2 span {
+    color: #00e69a;
+}
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(0,230,154,0.17), transparent 35%),
+        linear-gradient(135deg, #101e23, #07100f 70%);
+    border: 1px solid #176044;
+    border-radius: 16px;
+    padding: 45px 30px;
+    margin-top: 25px;
+    box-shadow: 0 0 25px rgba(0,230,154,0.08);
+}
+
+.welcome::after {
+    content: "CYBERNAUT";
+    position: absolute;
+    right: -15px;
+    bottom: -12px;
+    font-size: clamp(35px, 9vw, 90px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: rgba(0,230,154,0.045);
+    pointer-events: none;
+}
+
+.welcome p:first-child {
+    color: #00e69a;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.welcome h1 {
+    color: #eafff5;
+    font-size: clamp(30px, 6vw, 48px);
+    margin: 16px 0;
+    text-shadow: 0 0 18px rgba(0,230,154,0.2);
+}
+
+.welcome p:last-child {
+    color: #9bb8aa;
+    letter-spacing: 2px;
+}
+
+.overview-card,
+.activity-panel,
+.profile-panel,
+.project-card {
+    background: rgba(13, 27, 29, 0.94);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.dashboard-cards .card {
+    border: 1px solid #254b3c;
+    background: linear-gradient(145deg, #10221e, #0b1318);
+    border-radius: 13px;
+    transition: 0.3s ease;
+}
+
+.dashboard-cards .card:hover {
+    border-color: #00e69a;
+    box-shadow: 0 0 18px rgba(0,230,154,0.15);
+    transform: translateY(-4px);
+}
+
+.online-status {
+    color: #00e69a;
+    text-shadow: 0 0 8px rgba(0,230,154,0.5);
+}
+
+@media (max-width: 600px) {
+    .welcome {
+        padding: 35px 20px;
+    }
+
+    .welcome h1 {
+        line-height: 1.2;
+    }
+}
+
+/* =================================
+   CYBERNAUT HUB - FINAL TOUCHES
+================================= */
+
+/* 1. Neon system glow */
+.online-status {
+    animation: neonPulse 2s infinite alternate;
+}
+
+@keyframes neonPulse {
+    from {
+        text-shadow: 0 0 4px #00e69a;
+    }
+    to {
+        text-shadow: 0 0 14px #00e69a,
+                     0 0 25px rgba(0,230,154,0.5);
+    }
+}
+
+/* 2. Welcome scanning effect */
+.welcome {
+    isolation: isolate;
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0,230,154,0.07),
+        transparent
+    );
+    animation: cyberScan 7s infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes cyberScan {
+    0% { left: -100%; }
+    100% { left: 150%; }
+}
+
+/* 3. Neon card borders */
+.overview-card,
+.project-card,
+.activity-panel,
+.profile-panel {
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.overview-card:hover,
+.project-card:hover {
+    border-color: #00e69a;
+    box-shadow: 0 0 18px rgba(0,230,154,0.16);
+}
+
+/* 4. Dashboard heading */
+.section-heading h2 {
+    text-shadow: 0 0 10px rgba(0,230,154,0.25);
+    letter-spacing: 1px;
+}
+
+/* 5. Avatar glow */
+.profile-avatar {
+    box-shadow: 0 0 15px rgba(0,230,154,0.2);
+    animation: avatarGlow 3s infinite alternate;
+}
+
+@keyframes avatarGlow {
+    from { box-shadow: 0 0 5px rgba(0,230,154,0.2); }
+    to { box-shadow: 0 0 20px rgba(0,230,154,0.5); }
+}
+
+/* 6. Smooth page appearance */
+.page-view.active {
+    animation: pageEnter 0.4s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 7. Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .online-status,
+    .welcome::before,
+    .profile-avatar {
+        animation: none;
+    }
+
+    .page-view.active {
+        animation: none;
+    }
+}
+
+/* =====================================
+   CYBERNAUT HUB - OFFICIAL BRAND LOGO
+===================================== */
+
+.cyber-brand {
+    text-align: center;
+    padding: 20px 10px 25px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(0,230,154,0.25);
+    background:
+        radial-gradient(
+            circle at center 25%,
+            rgba(0,230,154,0.12),
+            transparent 65%
+        );
+}
+
+.cyber-logo {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 15px;
+    border: 3px solid #00e69a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: radial-gradient(
+        circle,
+        #153a2e,
+        #07110e 75%
+    );
+    box-shadow:
+        0 0 12px rgba(0,230,154,0.5),
+        inset 0 0 18px rgba(0,230,154,0.15);
+    animation: emblemGlow 3s infinite alternate;
+}
+
+.cyber-logo::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 1px dashed #00e69a;
+    border-radius: 50%;
+    opacity: 0.7;
+}
+
+.cyber-logo::after {
+    content: "";
+    position: absolute;
+    inset: -15px;
+    border: 1px solid rgba(0,230,154,0.25);
+    border-radius: 50%;
+}
+
+.cyber-logo span {
+    color: #00e69a;
+    font-size: 72px;
+    font-weight: 900;
+    font-family: Arial, sans-serif;
+    text-shadow:
+        0 0 8px #00e69a,
+        0 0 20px rgba(0,230,154,0.7);
+}
+
+.cyber-brand h2 {
+    color: #eafff5;
+    font-size: 21px;
+    letter-spacing: 3px;
+    margin: 10px 0 0;
+    text-shadow: 0 0 10px rgba(0,230,154,0.3);
+}
+
+.cyber-brand h3 {
+    color: #00e69a;
+    font-size: 25px;
+    letter-spacing: 6px;
+    margin: 3px 0 12px;
+    text-shadow: 0 0 12px rgba(0,230,154,0.5);
+}
+
+.cyber-brand .system-label {
+    color: #9bb8aa;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.brand-line {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin: 15px 0 10px;
+}
+
+.brand-line span {
+    width: 25px;
+    height: 3px;
+    background: #00e69a;
+    box-shadow: 0 0 8px #00e69a;
+}
+
+.brand-slogan {
+    color: #8ca99b;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@keyframes emblemGlow {
+    from {
+        box-shadow:
+            0 0 8px rgba(0,230,154,0.3),
+            inset 0 0 10px rgba(0,230,154,0.1);
+    }
+
+    to {
+        box-shadow:
+            0 0 22px rgba(0,230,154,0.65),
+            inset 0 0 20px rgba(0,230,154,0.25);
+    }
+}
+
+@media (max-width: 700px) {
+    .cyber-logo {
+        width: 90px;
+        height: 90px;
+    }
+
+    .cyber-logo span {
+        font-size: 62px;
+    }
+}
+
+/* =====================================
+   CYBERNAUT HUB - ADVANCED HERO DESIGN
+===================================== */
+
+.cyber-hero {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            circle at 80% 40%,
+            rgba(0,230,154,0.15),
+            transparent 35%
+        ),
+        linear-gradient(120deg, #07110e, #0c191b 65%, #07110e);
+    border: 1px solid #176044;
+    border-radius: 16px;
+    padding: 40px 30px 65px;
+    margin-top: 25px;
+}
+
+.cyber-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0,230,154,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,230,154,0.04) 1px, transparent 1px);
+    background-size: 25px 25px;
+    z-index: -1;
+}
+
+.hero-content {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #00e69a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border: 1px solid #176044;
+    background: rgba(0,230,154,0.06);
+    padding: 9px 12px;
+    border-radius: 5px;
+    margin-bottom: 25px;
+}
+
+.hero-indicator {
+    width: 8px;
+    height: 8px;
+    background: #00e69a;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00e69a;
+    animation: neonPulse 1.5s infinite alternate;
+}
+
+.hero-greeting {
+    color: #00e69a;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+.hero-content h1 {
+    color: #eafff5;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #00e69a;
+    text-shadow: 0 0 18px rgba(0,230,154,0.35);
+}
+
+.hero-description {
+    max-width: 450px;
+    color: #9bb8aa;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.hero-tags span {
+    color: #00e69a;
+    background: rgba(0,230,154,0.07);
+    border: 1px solid #245c45;
+    padding: 8px 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.hero-signature {
+    margin-top: 28px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hero-signature span {
+    color: #718b80;
+}
+
+.hero-signature strong {
+    color: #00e69a;
+    margin-left: 8px;
+}
+
+.hero-visual {
+    width: 240px;
+    height: 240px;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-emblem {
+    width: 125px;
+    height: 125px;
+    border: 2px solid #00e69a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #164331, #07110e);
+    box-shadow:
+        0 0 20px rgba(0,230,154,0.4),
+        inset 0 0 20px rgba(0,230,154,0.2);
+    z-index: 2;
+}
+
+.hero-emblem span {
+    color: #00e69a;
+    font-size: 90px;
+    font-weight: 900;
+    text-shadow: 0 0 20px #00e69a;
+}
+
+.hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(0,230,154,0.5);
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 175px;
+    height: 175px;
+    border-style: dashed;
+    animation: orbitSpin 15s linear infinite;
+}
+
+.orbit-two {
+    width: 225px;
+    height: 225px;
+    border-color: rgba(0,230,154,0.2);
+    animation: orbitSpin 25s linear infinite reverse;
+}
+
+@keyframes orbitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.hero-visual-label {
+    position: absolute;
+    bottom: -24px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+}
+
+.hero-visual-label span {
+    color: #00e69a;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.hero-visual-label strong {
+    color: #eafff5;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hero-visual-label small {
+    color: #718b80;
+    font-size: 9px;
+}
+
+.hero-bottom-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 13px 20px;
+    background: rgba(0,0,0,0.25);
+    border-top: 1px solid rgba(0,230,154,0.2);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.hero-bottom-line span {
+    color: #718b80;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+@media(max-width: 650px) {
+    .cyber-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 20px 65px;
+    }
+
+    .hero-visual {
+        align-self: center;
+        margin: 20px 0 35px;
+        transform: scale(0.85);
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-bottom-line span {
+        font-size: 8px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .orbit-one,
+    .orbit-two,
+    .hero-indicator {
+        animation: none;
+    }
+}
+/* TOPBAR OFFICIAL E EMBLEM */
+
+.topbar-emblem {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border: 2px solid #00e69a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00e69a;
+    font-size: 23px;
+    font-weight: 900;
+    text-shadow: 0 0 10px #00e69a;
+    box-shadow: 0 0 12px rgba(0,230,154,0.3);
+    margin-left: 12px;
+}
+
+/* =====================================
+   CYBERNAUT HUB - ADVANCED HERO DESIGN
+===================================== */
+
+.cyber-hero {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            circle at 80% 40%,
+            rgba(0,230,154,0.15),
+            transparent 35%
+        ),
+        linear-gradient(120deg, #07110e, #0c191b 65%, #07110e);
+    border: 1px solid #176044;
+    border-radius: 16px;
+    padding: 40px 30px 65px;
+    margin-top: 25px;
+}
+
+.cyber-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0,230,154,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,230,154,0.04) 1px, transparent 1px);
+    background-size: 25px 25px;
+    z-index: -1;
+}
+
+.hero-content {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #00e69a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border: 1px solid #176044;
+    background: rgba(0,230,154,0.06);
+    padding: 9px 12px;
+    border-radius: 5px;
+    margin-bottom: 25px;
+}
+
+.hero-indicator {
+    width: 8px;
+    height: 8px;
+    background: #00e69a;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00e69a;
+    animation: neonPulse 1.5s infinite alternate;
+}
+
+.hero-greeting {
+    color: #00e69a;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+.hero-content h1 {
+    color: #eafff5;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #00e69a;
+    text-shadow: 0 0 18px rgba(0,230,154,0.35);
+}
+
+.hero-description {
+    max-width: 450px;
+    color: #9bb8aa;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.hero-tags span {
+    color: #00e69a;
+    background: rgba(0,230,154,0.07);
+    border: 1px solid #245c45;
+    padding: 8px 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.hero-signature {
+    margin-top: 28px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hero-signature span {
+    color: #718b80;
+}
+
+.hero-signature strong {
+    color: #00e69a;
+    margin-left: 8px;
+}
+
+.hero-visual {
+    width: 240px;
+    height: 240px;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-emblem {
+    width: 125px;
+    height: 125px;
+    border: 2px solid #00e69a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #164331, #07110e);
+    box-shadow:
+        0 0 20px rgba(0,230,154,0.4),
+        inset 0 0 20px rgba(0,230,154,0.2);
+    z-index: 2;
+}
+
+.hero-emblem span {
+    color: #00e69a;
+    font-size: 90px;
+    font-weight: 900;
+    text-shadow: 0 0 20px #00e69a;
+}
+
+.hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(0,230,154,0.5);
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 175px;
+    height: 175px;
+    border-style: dashed;
+    animation: orbitSpin 15s linear infinite;
+}
+
+.orbit-two {
+    width: 225px;
+    height: 225px;
+    border-color: rgba(0,230,154,0.2);
+    animation: orbitSpin 25s linear infinite reverse;
+}
+
+@keyframes orbitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.hero-visual-label {
+    position: absolute;
+    bottom: -24px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+}
+
+.hero-visual-label span {
+    color: #00e69a;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.hero-visual-label strong {
+    color: #eafff5;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hero-visual-label small {
+    color: #718b80;
+    font-size: 9px;
+}
+
+.hero-bottom-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 13px 20px;
+    background: rgba(0,0,0,0.25);
+    border-top: 1px solid rgba(0,230,154,0.2);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.hero-bottom-line span {
+    color: #718b80;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+@media(max-width: 650px) {
+    .cyber-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 20px 65px;
+    }
+
+    .hero-visual {
+        align-self: center;
+        margin: 20px 0 35px;
+        transform: scale(0.85);
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-bottom-line span {
+        font-size: 8px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .orbit-one,
+    .orbit-two,
+    .hero-indicator {
+        animation: none;
+    }
+}
+/* OFFICIAL EDSON E IDENTITY */
+
+.cyber-logo,
+.hero-emblem,
+.profile-avatar,
+.topbar-emblem {
+    border-color: #00e69a;
+    color: #00e69a;
+    text-shadow: 0 0 12px #00e69a;
+}
+
+.cyber-logo span,
+.hero-emblem span {
+    color: #00e69a;
+    text-shadow:
+        0 0 10px #00e69a,
+        0 0 25px #00e69a,
+        0 0 40px rgba(0,230,154,0.5);
+}
+
+.profile-avatar {
+    background: radial-gradient(circle, #164331, #07110e);
+    font-size: 32px;
+}
+
+/* =========================================
+   CYBERNAUT HUB - DIGITAL ENVIRONMENT
+========================================= */
+
+/* Main digital background */
+body {
+    background-color: #020706;
+    background-image:
+        linear-gradient(
+            rgba(0, 230, 154, 0.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 230, 154, 0.045) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(0, 100, 65, 0.22),
+            transparent 65%
+        );
+    background-size: 30px 30px, 30px 30px, auto;
+}
+
+/* Main dashboard environment */
+.main-content {
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(0, 230, 154, 0.055),
+            transparent 30%
+        );
+    position: relative;
+}
+
+/* Hero cyber atmosphere */
+.cyber-hero {
+    background:
+        radial-gradient(
+            ellipse at 80% 45%,
+            rgba(0, 230, 154, 0.22),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 20% 90%,
+            rgba(0, 100, 65, 0.22),
+            transparent 45%
+        ),
+        linear-gradient(
+            125deg,
+            #020907,
+            #0b1c18 55%,
+            #020907
+        );
+
+    border: 1px solid #08784e;
+
+    box-shadow:
+        0 0 15px rgba(0, 230, 154, 0.10),
+        inset 0 0 35px rgba(0, 230, 154, 0.05);
+}
+
+/* Digital scanning lines */
+.cyber-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 5px,
+        rgba(0, 230, 154, 0.025) 6px
+    );
+    z-index: -1;
+}
+
+/* Glowing hero emblem */
+.hero-emblem {
+    box-shadow:
+        0 0 20px rgba(0, 230, 154, 0.45),
+        0 0 55px rgba(0, 230, 154, 0.15),
+        inset 0 0 25px rgba(0, 230, 154, 0.2);
+}
+
+/* Cyber section borders */
+.section-heading {
+    position: relative;
+    padding-left: 12px;
+    border-left: 3px solid #00e69a;
+}
+
+.section-heading h2 {
+    text-shadow: 0 0 12px rgba(0, 230, 154, 0.35);
+}
+
+/* Dashboard cards */
+.overview-card,
+.project-card,
+.activity-panel {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13, 35, 27, 0.97),
+            rgba(4, 13, 12, 0.98)
+        );
+    border: 1px solid #176044;
+}
+
+/* Subtle digital glow */
+.overview-card:hover,
+.project-card:hover,
+.activity-panel:hover {
+    box-shadow:
+        0 0 15px rgba(0, 230, 154, 0.15);
+}
+
+/* Mobile background */
+@media (max-width: 700px) {
+    body {
+        background-size: 24px 24px, 24px 24px, auto;
+    }
+
+    .cyber-hero {
+        box-shadow:
+            0 0 15px rgba(0, 230, 154, 0.10);
+    }
+}
+
+/* =====================================
+   CYBERNAUT - OFFLINE CYBER SLIDESHOW
+===================================== */
+
+.cyber-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #020907;
+}
+
+.cyber-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        radial-gradient(circle at 75% 45%,
+            rgba(0,255,150,0.35), transparent 25%),
+        radial-gradient(circle at 20% 80%,
+            rgba(0,150,90,0.3), transparent 30%),
+        linear-gradient(120deg,
+            #020907, #09271c, #020907);
+
+    animation: cyberScene 18s infinite;
+}
+
+.cyber-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 45%,
+            rgba(0,255,150,0.12) 50%,
+            transparent 55%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 5px,
+            rgba(0,255,150,0.035) 6px
+        );
+
+    animation: cyberScan 6s linear infinite;
+}
+
+@keyframes cyberScene {
+    0%, 30% {
+        filter: hue-rotate(0deg);
+        transform: scale(1);
+    }
+
+    35%, 65% {
+        filter: hue-rotate(20deg);
+        transform: scale(1.04);
+    }
+
+    70%, 95% {
+        filter: hue-rotate(-15deg);
+        transform: scale(1.02);
+    }
+
+    100% {
+        filter: hue-rotate(0deg);
+        transform: scale(1);
+    }
+}
+
+@keyframes cyberScan {
+    from {
+        background-position: 0 -100%;
+    }
+
+    to {
+        background-position: 0 100%;
+    }
+}
+
+.hero-visual {
+    filter: drop-shadow(0 0 15px rgba(0,255,150,0.25));
+}
+
+.hero-emblem {
+    animation: emblemPulse 3s infinite alternate;
+}
+
+@keyframes emblemPulse {
+    from {
+        box-shadow: 0 0 12px rgba(0,255,150,0.3);
+    }
+
+    to {
+        box-shadow:
+            0 0 25px rgba(0,255,150,0.7),
+            0 0 55px rgba(0,255,150,0.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cyber-hero::before,
+    .cyber-hero::after,
+    .hero-emblem {
+        animation: none;
+    }
+}
+
+/* =====================================
+   CYBERNAUT FULL IMAGE SLIDESHOW
+===================================== */
+
+.hero-slideshow {
+    position: relative;
+    width: 48%;
+    min-width: 220px;
+    height: 300px;
+    overflow: hidden;
+    border: 2px solid #00e69a;
+    border-radius: 14px;
+    background: #020907;
+    box-shadow: 0 0 25px rgba(0,230,154,.3);
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: cyberImageShow 18s infinite;
+}
+
+.slide-one {
+    background-image:
+      linear-gradient(rgba(0,10,5,.15),rgba(0,10,5,.4)),
+      url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=65");
+    animation-delay: 0s;
+}
+
+.slide-two {
+    background-image:
+      linear-gradient(rgba(0,10,5,.15),rgba(0,10,5,.4)),
+      url("https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=65");
+    animation-delay: 6s;
+}
+
+.slide-three {
+    background-image:
+      linear-gradient(rgba(0,10,5,.2),rgba(0,10,5,.4)),
+      url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=65");
+    animation-delay: 12s;
+}
+
+@keyframes cyberImageShow {
+    0% { opacity: 0; }
+    5% { opacity: 1; }
+    28% { opacity: 1; }
+    34% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+.hero-visual-label {
+    position: absolute;
+    z-index: 10;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
+    background: rgba(0,8,5,.85);
+    padding: 10px 14px;
+    border: 1px solid #00e69a;
+    border-radius: 8px;
+}
+
+@media(max-width:650px) {
+    .hero-slideshow {
+        width: 100%;
+        min-width: 0;
+        height: 250px;
+        flex-shrink: 0;
+    }
+}
+
+/* =====================================
+   FULL HERO BACKGROUND SLIDESHOW
+===================================== */
+
+.cyber-hero {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    padding: 45px 30px 75px;
+    background: #020907;
+    border: 1px solid #00e69a;
+    border-radius: 16px;
+}
+
+/* Slideshow covers the entire hero */
+.cyber-hero .hero-slideshow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    z-index: -1;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+/* Image layers */
+.cyber-hero .hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: cyberFullShow 18s infinite;
+}
+
+.cyber-hero .slide-one {
+    background-image:
+      url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1000&q=60");
+    animation-delay: 0s;
+}
+
+.cyber-hero .slide-two {
+    background-image:
+      url("https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1000&q=60");
+    animation-delay: 6s;
+}
+
+.cyber-hero .slide-three {
+    background-image:
+      url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=60");
+    animation-delay: 12s;
+}
+
+@keyframes cyberFullShow {
+    0% { opacity: 0; }
+    5% { opacity: 1; }
+    28% { opacity: 1; }
+    34% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Dark overlay keeps text readable */
+.cyber-hero .hero-slideshow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,8,5,.94),
+            rgba(0,12,8,.68),
+            rgba(0,8,5,.25)
+        );
+    z-index: 2;
+}
+
+/* Text stays above images */
+.cyber-hero .hero-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 650px;
+}
+
+/* Bottom branding */
+.cyber-hero .hero-bottom-line {
+    z-index: 3;
+}
+
+/* Mobile layout */
+@media(max-width:650px) {
+    .cyber-hero {
+        min-height: 500px;
+        padding: 35px 20px 70px;
+    }
+
+    .cyber-hero .hero-content {
+        max-width: 100%;
+    }
+}
+
+/* =====================================
+   CYBERNAUT TYPOGRAPHY & ICON SYSTEM
+===================================== */
+
+/* Futuristic fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap');
+
+body {
+    font-family: 'Rajdhani', 'Trebuchet MS', sans-serif;
+    font-weight: 500;
+}
+
+h1, h2, h3, .sidebar h2 {
+    font-family: 'Orbitron', 'Arial', sans-serif;
+}
+
+/* Overview icons */
+.overview-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border: 1px solid #00e69a;
+    border-radius: 9px;
+    background: rgba(0,230,154,0.08);
+    box-shadow: 0 0 12px rgba(0,230,154,0.12);
+}
+
+.overview-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: #00e69a;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Notification bell */
+.notification-button {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+.notification-button svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: #eafff5;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.notification-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #ff3155;
+    color: white;
+    font-size: 9px;
+    font-weight: bold;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 8px rgba(255,49,85,.6);
+}
+
+/* Overview typography */
+.overview-card p {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.overview-card h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.overview-card span {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+}
+
+/* Topbar */
+.topbar h3 {
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* Mobile adjustments */
+@media(max-width:450px) {
+    .notification-button {
+        margin: 0 5px;
+        width: 30px;
+    }
+
+    .notification-button svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .overview-icon {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* =====================================
+   CYBERNAUT QUICK ACCESS ICONS
+===================================== */
+
+.quick-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border: 1px solid rgba(0,230,154,.5);
+    border-radius: 10px;
+    background: rgba(0,230,154,.08);
+    box-shadow: 0 0 12px rgba(0,230,154,.1);
+    transition: .3s ease;
+}
+
+.quick-icon svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: #00e69a;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dashboard-cards .card:hover .quick-icon {
+    background: rgba(0,230,154,.18);
+    box-shadow: 0 0 18px rgba(0,230,154,.3);
+    transform: scale(1.08);
+}
+
+.dashboard-cards .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+}
+
+/* =====================================
+   CYBERNAUT SIDEBAR NAVIGATION
+===================================== */
+
+.cyber-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 20px;
+}
+
+.cyber-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    color: #b5c9bf;
+    text-decoration: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    transition: .25s ease;
+}
+
+.nav-icon {
+    width: 27px;
+    min-width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00e69a;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.cyber-nav a:hover,
+.cyber-nav a.active {
+    color: #00e69a;
+    background: rgba(0,230,154,.10);
+    border-color: rgba(0,230,154,.35);
+    box-shadow: 0 0 12px rgba(0,230,154,.12);
+}
+
+.cyber-nav a:hover .nav-icon {
+    text-shadow: 0 0 12px #00e69a;
+}
+
+/* CYBERNAUT SIDEBAR SCROLL FIX */
+
+.sidebar {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #00e69a #101922;
+    padding-bottom: 30px;
+}
+
+.sidebar nav {
+    padding-bottom: 25px;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #101922;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #00e69a;
+    border-radius: 10px;
+}
+
+/* Keep sidebar content accessible on mobile */
+@media(max-width:700px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* CYBERNAUT FUTURISTIC TYPOGRAPHY */
+
+h1, h2, h3, h4,
+.topbar h3,
+.hero-label,
+.hero-greeting,
+.hero-content h1,
+.hero-tags,
+.hero-signature,
+.sidebar .brand {
+    font-family: 'Orbitron', sans-serif;
+}
+
+body,
+p,
+a,
+button,
+input,
+textarea,
+.card {
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* Cyber headings glow */
+.hero-content h1 {
+    letter-spacing: 2px;
+}
+
+.topbar h3 {
+    letter-spacing: 1px;
+}
+/* CYBERNAUT NOTIFICATION PANEL */
+
+.notification-panel {
+    display: none;
+    position: absolute;
+    top: 75px;
+    right: 20px;
+    width: 290px;
+    padding: 18px;
+    background: #101a22;
+    border: 1px solid rgba(0,230,154,.4);
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(0,230,154,.12);
+    z-index: 1000;
+}
+
+.notification-panel.active {
+    display: block;
+}
+
+.notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0,230,154,.2);
+}
+
+.notification-header h3 {
+    color: #00e69a;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+}
+
+.notification-count {
+    color: #00e69a;
+    font-size: 12px;
+}
+
+.notification-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.notification-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: #00e69a;
+    box-shadow: 0 0 8px #00e69a;
+}
+
+.notification-item strong {
+    color: #e5fff5;
+    font-size: 12px;
+}
+
+.notification-item p {
+    color: #8da99b;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.mark-read {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    color: #00e69a;
+    background: rgba(0,230,154,.08);
+    border: 1px solid rgba(0,230,154,.4);
+    border-radius: 6px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+}
+/* NOTIFICATION PANEL POSITION FIX */
+
+.topbar {
+    position: relative;
+    z-index: 1005;
+}
+
+.notification-button {
+    position: relative;
+    z-index: 1010;
+}
+
+.notification-panel {
+    position: fixed;
+    top: 85px;
+    right: 15px;
+    z-index: 9999;
+    width: min(290px, calc(100vw - 30px));
+    max-height: 75vh;
+    overflow-y: auto;
+}
+/* CYBERNAUT TOPBAR CLOCK */
+
+.topbar-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 7px 14px;
+    margin-left: auto;
+    border-left: 1px solid rgba(0,230,154,.3);
+    border-right: 1px solid rgba(0,230,154,.3);
+    background: rgba(0,230,154,.04);
+}
+
+.clock-label {
+    color: #7c9b8d;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.topbar-clock strong {
+    color: #00e69a;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0,230,154,.5);
+}
+
+@media(max-width: 500px) {
+    .topbar-clock {
+        padding: 5px 7px;
+    }
+
+    .topbar-clock strong {
+        font-size: 14px;
+    }
+
+    .clock-label {
+        font-size: 7px;
+    }
+}
+/* CYBERNAUT TOPBAR PROFILE */
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 12px;
+    border-left: 1px solid rgba(0,230,154,.25);
+}
+
+.profile-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #00e69a;
+    box-shadow: 0 0 10px #00e69a;
+    animation: profilePulse 1.8s infinite;
+}
+
+.topbar-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.topbar-profile-info strong {
+    color: #e5fff5;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.topbar-profile-info span {
+    color: #00e69a;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+}
+
+@keyframes profilePulse {
+    50% {
+        opacity: .35;
+        box-shadow: 0 0 3px #00e69a;
+    }
+}
+
+@media(max-width: 500px) {
+    .topbar-profile {
+        gap: 6px;
+        padding: 5px;
+    }
+
+    .topbar-profile-info strong {
+        font-size: 8px;
+    }
+
+    .topbar-profile-info span {
+        font-size: 7px;
+    }
+}
+/* TOPBAR SYSTEM STATUS */
+
+.online-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #00e69a;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.status-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #00e69a;
+    box-shadow: 0 0 9px #00e69a;
+    animation: statusBlink 1.5s infinite;
+}
+
+@keyframes statusBlink {
+    50% {
+        opacity: .3;
+    }
+}
+/* CYBERNAUT SYSTEM MONITORING */
+
+.system-monitor {
+    margin-top: 25px;
+    padding: 22px;
+    background: linear-gradient(135deg, #101b23, #0b131a);
+    border: 1px solid rgba(0,230,154,.25);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,230,154,.06);
+}
+
+.monitor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(0,230,154,.15);
+}
+
+.monitor-label {
+    color: #00e69a;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.monitor-header h3 {
+    color: #e5fff5;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.monitor-status {
+    color: #00e69a;
+    font-size: 10px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.monitor-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 16px;
+    background: rgba(0,230,154,.04);
+    border: 1px solid rgba(0,230,154,.12);
+    border-radius: 8px;
+}
+
+.monitor-item span {
+    color: #78998a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.monitor-item strong {
+    color: #00e69a;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.monitor-item:hover {
+    border-color: rgba(0,230,154,.5);
+    box-shadow: 0 0 12px rgba(0,230,154,.1);
+}
+/* CYBERNAUT HUB - SIDEBAR LAYER FIX */
+
+.sidebar {
+    z-index: 2000 !important;
+}
+
+.sidebar-overlay {
+    z-index: 1500 !important;
+}
+
+.topbar {
+    position: relative;
+    z-index: 100 !important;
+}
+/* CYBERNAUT ONLINE SLIDESHOW */
+
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: cyberOnlineSlides 60s infinite;
+}
+
+.hero-slide:nth-child(1)  { animation-delay: 0s; }
+.hero-slide:nth-child(2)  { animation-delay: 6s; }
+.hero-slide:nth-child(3)  { animation-delay: 12s; }
+.hero-slide:nth-child(4)  { animation-delay: 18s; }
+.hero-slide:nth-child(5)  { animation-delay: 24s; }
+.hero-slide:nth-child(6)  { animation-delay: 30s; }
+.hero-slide:nth-child(7)  { animation-delay: 36s; }
+.hero-slide:nth-child(8)  { animation-delay: 42s; }
+.hero-slide:nth-child(9)  { animation-delay: 48s; }
+.hero-slide:nth-child(10) { animation-delay: 54s; }
+
+@keyframes cyberOnlineSlides {
+    0% { opacity: 0; }
+    2% { opacity: 1; }
+    10% { opacity: 1; }
+    12% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+.hero-content,
+.hero-bottom-line {
+    position: relative;
+    z-index: 2;
+}

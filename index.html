@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CYBERNAUT HUB | Edson</title>
+
+    <!-- OFFICIAL CYBERNAUT FAVICON -->
+    <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2307110e' stroke='%2300e69a' stroke-width='5'/%3E%3Ctext x='50' y='72' font-size='68' font-weight='bold' text-anchor='middle' fill='%2300e69a' font-family='Arial'%3EE%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+
+<div class="dashboard" id="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+
+<!-- OFFICIAL CYBERNAUT BRAND -->
+<div class="cyber-brand">
+
+    <div class="cyber-logo">
+        <span>C</span>
+    </div>
+
+    <h2>_CYBERNAUT</h2>
+    <h3>HUB</h3>
+
+    <p class="system-label">
+        PERSONAL DIGITAL PORTFOLIO
+    </p>
+
+    
+
+    
+
+</div>
+<!-- END OFFICIAL BRAND -->
+
+
+
+<nav class="cyber-nav">
+<a href="javascript:void(0)" onclick="showSection('dashboard'); closeSidebar()">Dashboard</a>
+    <a href="#profile">
+        <span class="nav-icon">♙</span>
+        <span>My Profile</span>
+    </a>
+
+    <a href="#projects">
+        <span class="nav-icon">▣</span>
+        <span>My Projects</span>
+    </a>
+
+    <a href="#programming">
+        <span class="nav-icon">&lt;/&gt;</span>
+        <span>Programming Lab</span>
+    </a>
+
+    <a href="#learning">
+        <span class="nav-icon">▤</span>
+        <span>Learning Center</span>
+    </a>
+
+    <a href="#files">
+        <span class="nav-icon">▰</span>
+        <span>My Files</span>
+    </a>
+
+    <a href="#earnings">
+        <span class="nav-icon">⌁</span>
+        <span>Online Earnings</span>
+    </a>
+
+</nav>
+
+
+        
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="home">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+            <h3>Dashboard</h3>
+            
+            <div class="topbar-clock">
+    <span class="clock-label">LOCAL TIME</span>
+    <strong id="liveClock">00:00:00</strong>
+</div>
+            
+<button class="notification-button" aria-label="Notifications">
+    <svg viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+    </svg>
+    <span class="notification-badge">3</span>
+</button>
+<!-- NOTIFICATION PANEL -->
+<div class="notification-panel" id="notificationPanel">
+
+    <div class="notification-header">
+        <h3>NOTIFICATIONS</h3>
+        <span class="notification-count">03</span>
+    </div>
+
+    <div class="notification-item">
+        <span class="notification-dot"></span>
+        <div>
+            <strong>System Online</strong>
+            <p>_CYBERNAUT HUB is running normally.</p>
+        </div>
+    </div>
+
+    <div class="notification-item">
+        <span class="notification-dot"></span>
+        <div>
+            <strong>Welcome Back</strong>
+            <p>Your personal dashboard is ready.</p>
+        </div>
+    </div>
+
+    <div class="notification-item">
+        <span class="notification-dot"></span>
+        <div>
+            <strong>New Update</strong>
+            <p>Keep building your digital world.</p>
+        </div>
+    </div>
+
+    <button class="mark-read" id="markRead">
+        MARK ALL AS READ
+    </button>
+
+</div>
+
+            <div class="topbar-emblem">E</div>
+            <div class="topbar-profile">
+    
+    <div class="topbar-profile-info">
+        
+        
+    </div>
+</div>
+        </header>
+
+        <!-- DASHBOARD PAGE -->
+        <div class="page-view active" id="dashboardPage">
+
+
+
+<!-- CYBERNAUT FULLSCREEN HERO -->
+<section class="welcome cyber-hero">
+
+    <!-- FULL BACKGROUND SLIDESHOW -->
+<div class="hero-slideshow">
+
+    <div class="hero-slide"
+         style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=85')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=85')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1800&q=85')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1800&q=85')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1800&q=85')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1800&q=85')"></div>
+
+    <div class="hero-slide"
+         style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=85')"></div>
+
+</div>
+    <!-- HERO TEXT -->
+    <div class="hero-content">
+
+        <span class="hero-label">
+            
+               <div class="profile-status-dot"></div>
+            _EDDYSON
+        </span>
+
+        
+
+        <h1>
+            
+            <span>_CYBERNAUT</span>
+        </h1>
+
+        <p class="hero-description">
+            Explore technology, develop your skills,
+            build projects and create your digital future.
+        </p>
+
+    
+
+        <div class="hero-signature">
+            <span>IDENTITY:</span>
+            <strong>_CYBERNAUT</strong>
+        </div>
+
+    </div>
+
+    <div class="hero-bottom-line">
+        <span>CYBERNAUT HUB</span>
+        <span>INNOVATION STARTS HERE</span>
+    </div>
+
+</section>
+<!-- END CYBERNAUT FULLSCREEN HERO -->
+
+
+
+            <!-- SYSTEM OVERVIEW -->
+            <section class="section-heading">
+                <!-- SYSTEM MONITORING CENTER -->
+<div class="system-monitor">
+
+    <div class="monitor-header">
+        <div>
+            <span class="monitor-label">LIVE MONITORING</span>
+            <h3>System Monitoring</h3>
+        </div>
+        <span class="monitor-status">● ACTIVE</span>
+    </div>
+
+    <div class="monitor-grid">
+
+        <div class="monitor-item">
+            <span>PLATFORM</span>
+            <strong>CYBERNAUT HUB</strong>
+        </div>
+
+        <div class="monitor-item">
+            <span>ENVIRONMENT</span>
+            <strong>LOCAL PREVIEW</strong>
+        </div>
+
+        <div class="monitor-item">
+            <span>USER IDENTITY</span>
+            <strong>_CYBERNAUT</strong>
+        </div>
+
+        <div class="monitor-item">
+            <span>SECURITY</span>
+            <strong>FRONTEND ACTIVE</strong>
+        </div>
+
+    </div>
+
+</div>
+                <h2>System Overview</h2>
+                <p>Your personal digital control center</p>
+            </section>
+
+   
+<section class="overview-grid">
+
+    <!-- LOCAL TIME -->
+    <div class="overview-card">
+        <div class="overview-icon">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+            </svg>
+        </div>
+        <p>LOCAL TIME</p>
+        <h2 id="liveClock">--:--:--</h2>
+        <span>Live Clock</span>
+    </div>
+
+    <!-- DATE -->
+    <div class="overview-card">
+        <div class="overview-icon">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 10h18"/>
+            </svg>
+        </div>
+        <p>TODAY'S DATE</p>
+        <h2 id="liveDate">Loading...</h2>
+        <span>Current Date</span>
+    </div>
+
+    <!-- SYSTEM STATUS -->
+    <div class="overview-card">
+        <div class="overview-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/>
+                <path d="m8 12 3 3 5-6"/>
+            </svg>
+        </div>
+        <p>SYSTEM STATUS</p>
+        <h2 class="status-online">ONLINE</h2>
+        <span>All Systems Operational</span>
+    </div>
+
+</section>
+
+
+            <!-- QUICK ACCESS -->
+            <section class="section-heading">
+                <h2>Quick Access</h2>
+                <p>Access your personal workspace</p>
+                
+            </section>
+
+            <section class="dashboard-cards">
+
+<a href="#profile" class="card">
+
+    <div class="quick-icon">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21c0-5 3-8 8-8s8 3 8 8"/>
+        </svg>
+    </div>
+
+    <h3>My Profile</h3>
+    <p>View and manage your profile</p>
+
+</a>
+                </a>
+
+                <a href="#projects" class="card">
+                    <div class="quick-icon">
+    <svg viewBox="0 0 24 24">
+        <rect x="3" y="7" width="18" height="14" rx="2"/>
+        <path d="M9 7V4h6v3M3 12h18"/>
+    </svg>
+</div>
+                    <h3>Projects</h3>
+                    <p>Manage your digital projects</p>
+                </a>
+
+                <a href="#programming" class="card"><div class="quick-icon">
+    <svg viewBox="0 0 24 24">
+        <path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>
+    </svg>
+</div>
+                    <h3>Programming Lab</h3>
+                    <p>Your coding workspace</p>
+                </a>
+
+                <a href="#learning" class="card"><div class="quick-icon">
+    <svg viewBox="0 0 24 24">
+        <path d="M2 8 12 3l10 5-10 5z"/>
+        <path d="M6 11v6c4 3 8 3 12 0v-6M22 8v8"/>
+    </svg>
+</div>
+                    <h3>Learning Center</h3>
+                    <p>Learning materials and resources</p>
+                </a>
+
+                <a href="#files" class="card"><div class="quick-icon">
+    <svg viewBox="0 0 24 24">
+        <path d="M3 6h7l2 2h9v11H3z"/>
+    </svg>
+</div>
+                    <h3>Files</h3>
+                    <p>Your personal digital files</p>
+                </a>
+
+                <a href="#earnings" class="card"><div class="quick-icon">
+    <svg viewBox="0 0 24 24">
+        <path d="M3 17 9 11l4 4 8-9"/>
+        <path d="M15 6h6v6"/>
+        <path d="M3 21h18"/>
+    </svg>
+</div>
+                    <h3>Online Earnings</h3>
+                    <p>Track your online activities</p>
+                </a>
+
+            </section>
+
+            <!-- RECENT ACTIVITY -->
+            <section class="section-heading">
+                <h2>Recent Activity</h2>
+                <p>Your latest system activities</p>
+            </section>
+
+            <section class="activity-panel">
+
+                <div class="activity-item">
+                    <span class="activity-dot"></span>
+                    <div>
+                        <h4>CYBERNAUT HUB Created</h4>
+                        <p>Your personal digital ecosystem is under development.</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-dot"></span>
+                    <div>
+                        <h4>Dashboard Initialized</h4>
+                        <p>Your dashboard interface is now available.</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-dot"></span>
+                    <div>
+                        <h4>Profile Module Designed</h4>
+                        <p>Your personal profile interface has been added.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer>
+                _CYBERNAUT HUB © 2027 |     _Eddyson
+        
+            </footer>
+
+        </div>
+        <!-- END DASHBOARD PAGE -->
+
+
+        <!-- MY PROFILE PAGE -->
+        <div class="page-view" id="profilePage">
+
+            <section class="section-heading">
+                <h2>My Profile</h2>
+                <p>Personal identity and developer information</p>
+            </section>
+
+            <section class="profile-panel">
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar">C</div>
+
+                    <div class="profile-info">
+                        <h2>_Cybernaut</h2>
+                        <p>Developer | Tech Enthusiast | Learner</p>
+                        <span class="profile-status">● ACTIVE LEARNER</span>
+                    </div>
+
+                </div>
+
+                <div class="profile-about">
+                    <h3>About Me</h3>
+                    <p>
+                        I am a technology enthusiast passionate about
+                        programming, web development and cybersecurity.
+                        Building my digital future one step at a time.
+                    </p>
+                </div>
+
+                <div class="profile-skills">
+                    <h3>My Skills & Interests</h3>
+
+                    <div class="skill-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>C++</span>
+                        <span>Cybersecurity</span>
+                        <span>Web Development</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+        <!-- END MY PROFILE PAGE -->
+        <!-- MY PROJECTS PAGE -->
+<div class="page-view" id="projectsPage">
+
+    <section class="section-heading">
+        <h2> Projects</h2>
+        <p>Manage and explore your digital creations</p>
+    </section>
+
+    <section class="projects-grid">
+
+        <div class="project-card">
+            <span class="project-status">IN DEVELOPMENT</span>
+            <h3>CYBERNAUT HUB</h3>
+            <p>My personal digital ecosystem and workspace.</p>
+            <div class="project-tech">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <span class="project-status">PLANNED</span>
+            <h3>Portfolio Website</h3>
+            <p>A professional space to showcase my skills and work.</p>
+            <div class="project-tech">
+                <span>Web Design</span>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+<!-- END MY PROJECTS PAGE -->
+<!-- PROGRAMMING LAB PAGE -->
+<div class="page-view" id="programmingPage">
+
+    <section class="section-heading">
+        <h2>Programming Lab</h2>
+        <p>Your personal coding and development workspace</p>
+    </section>
+
+    <section class="projects-grid">
+
+        <div class="project-card">
+            <span class="project-status">AVAILABLE</span>
+            <h3>HTML & CSS</h3>
+            <p>Learn how to build and design modern websites.</p>
+            <div class="project-tech">
+                <span>HTML</span>
+                <span>CSS</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <span class="project-status">AVAILABLE</span>
+            <h3>JavaScript</h3>
+            <p>Learn programming and make websites interactive.</p>
+            <div class="project-tech">
+                <span>JavaScript</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <span class="project-status">AVAILABLE</span>
+            <h3>C++ Programming</h3>
+            <p>Practice programming fundamentals and problem solving.</p>
+            <div class="project-tech">
+                <span>C++</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <span class="project-status">LEARNING</span>
+            <h3>Cybersecurity</h3>
+            <p>Explore networking, digital security and ethical practices.</p>
+            <div class="project-tech">
+                <span>Networking</span>
+                <span>Security</span>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+<!-- END PROGRAMMING LAB PAGE -->
+
+    </main>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
+
+
