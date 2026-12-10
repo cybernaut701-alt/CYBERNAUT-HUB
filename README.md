@@ -1,2 +1,2 @@
 # CYBERNAUT-HUB
-My personal cyber technology hub
+My person cyber technology hub
