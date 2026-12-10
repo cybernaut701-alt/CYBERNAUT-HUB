@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBERNAUT CONTROL CENTER</title>
+
+<style>
+:root {
+  --bg: #070b12;
+  --panel: #101925;
+  --border: #203447;
+  --green: #00e59b;
+  --blue: #00b7ff;
+  --text: #e8f1fa;
+  --muted: #91a3b5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  height: 65px;
+  background: #0b1420;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  color: var(--green);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.menu-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--green);
+  padding: 9px 13px;
+  font-size: 20px;
+  border-radius: 7px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.welcome {
+  padding: 24px;
+  background: linear-gradient(130deg,#102638,#101925);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.welcome h1 {
+  color: var(--green);
+  margin-bottom: 9px;
+  font-size: 23px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.clock {
+  color: var(--blue);
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.card h2 {
+  color: var(--green);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.status {
+  margin-top: 10px;
+  color: var(--blue);
+  font-size: 12px;
+}
+
+button, .action {
+  display: inline-block;
+  background: #073c35;
+  color: var(--green);
+  border: 1px solid #087e68;
+  border-radius: 6px;
+  padding: 10px 13px;
+  margin-top: 12px;
+  margin-right: 5px;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input, textarea {
+  width: 100%;
+  background: #080f18;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  margin: 7px 0 13px;
+  font-size: 13px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.preview {
+  border: 1px dashed #087e68;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 8px;
+  min-height: 70px;
+}
+
+.preview h3 {
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+a {
+  color: var(--blue);
+}
+
+#adminOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 19;
+}
+
+#adminMenu {
+  position: fixed;
+  top: 0;
+  left: -290px;
+  width: 270px;
+  height: 100%;
+  background: #0c1724;
+  border-right: 1px solid var(--border);
+  z-index: 20;
+  padding: 25px 18px;
+  transition: left .25s ease;
+  overflow-y: auto;
+}
+
+#adminMenu.open {
+  left: 0;
+}
+
+#adminMenu h2 {
+  color: var(--green);
+  margin: 20px 0;
+}
+
+#adminMenu a {
+  display: block;
+  padding: 13px 8px;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+#adminMenu a:hover {
+  color: var(--green);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button class="menu-btn" id="menuToggle">☰</button>
+  <div class="brand">CYBERNAUT</div>
+  <div class="muted">CONTROL</div>
+</header>
+
+<div id="adminOverlay"></div>
+
+<nav id="adminMenu">
+  <h2>CYBERNAUT MENU</h2>
+  <a href="#top" class="menuLink">Dashboard</a>
+  <a href="#website" class="menuLink">Website Monitor</a>
+  <a href="#github" class="menuLink">GitHub Control</a>
+  <a href="#projects" class="menuLink">Projects Manager</a>
+  <a href="#quickAccess" class="menuLink">Quick Access</a>
+  <a href="#settings" class="menuLink">System Settings</a>
+</nav>
+
+<main class="container" id="top">
+
+  <section class="welcome">
+    <h1>Welcome, Admin</h1>
+    <p class="muted">CYBERNAUT HUB Personal Control Center</p>
+    <div class="clock" id="adminClock">Loading local time...</div>
+  </section>
+
+  <section class="grid">
+
+    <div class="card">
+      <h2>Website Overview</h2>
+      <p>Monitor your published CYBERNAUT HUB website.</p>
+      <a class="action"
+         href="https://cybernaut701-alt.github.io/CYBERNAUT-HUB/"
+         target="_blank">OPEN WEBSITE</a>
+    </div>
+
+    <div class="card">
+      <h2>Projects Manager</h2>
+      <p>Create and preview project descriptions.</p>
+      <a class="action" href="#projects">OPEN EDITOR</a>
+    </div>
+
+    <div class="card">
+      <h2>GitHub Repository</h2>
+      <p>Access your website source code.</p>
+      <a class="action"
+         href="https://github.com/cybernaut701-alt/CYBERNAUT-HUB"
+         target="_blank">OPEN GITHUB</a>
+    </div>
+
+  </section>
+
+  <section class="card" id="website">
+    <h2>Live Website Monitor</h2>
+    <p>Check whether your published website can be reached.</p>
+    <div class="status" id="siteStatus">Not checked yet.</div>
+    <button onclick="checkWebsite()">CHECK WEBSITE</button>
+    <a class="action"
+       href="https://cybernaut701-alt.github.io/CYBERNAUT-HUB/"
+       target="_blank">VISIT SITE</a>
+  </section>
+
+  <section class="card" id="github">
+    <h2>GitHub Code Control</h2>
+    <p>Edit your website files through GitHub.</p>
+
+    <a class="action"
+       href="https://github.com/cybernaut701-alt/CYBERNAUT-HUB/edit/main/index.html"
+       target="_blank">EDIT INDEX</a>
+
+    <a class="action"
+       href="https://github.com/cybernaut701-alt/CYBERNAUT-HUB/edit/main/css/style.css"
+       target="_blank">EDIT CSS</a>
+
+    <a class="action"
+       href="https://github.com/cybernaut701-alt/CYBERNAUT-HUB/edit/main/js/app.js"
+       target="_blank">EDIT JAVASCRIPT</a>
+
+    <div class="status" id="commitStatus">GitHub updates not loaded.</div>
+    <div id="commitList" class="muted"></div>
+
+    <button onclick="loadGitHubUpdates()">REFRESH UPDATES</button>
+    <a class="action"
+       href="https://github.com/cybernaut701-alt/CYBERNAUT-HUB/commits/main/"
+       target="_blank">VIEW ALL COMMITS</a>
+  </section>
+
+  <section class="card" id="projects">
+    <h2>Project Content Manager</h2>
+    <p>Write a project and preview it before publishing.</p>
+
+    <label for="projectName">Project Name</label>
+    <input id="projectName" type="text"
+           placeholder="Enter project name">
+
+    <label for="projectDescription">Project Description</label>
+    <textarea id="projectDescription"
+              placeholder="Describe your project..."></textarea>
+
+    <button onclick="previewProject()">PREVIEW PROJECT</button>
+    <button onclick="clearProjectDraft()">CLEAR DRAFT</button>
+
+    <div class="status" id="draftStatus">
+      No draft saved yet.
+    </div>
+
+    <div class="preview">
+      <h3 id="previewName">Your project name</h3>
+      <p id="previewDescription">
+        Your project description will appear here.
+      </p>
+    </div>
+
+    <p style="margin-top:14px">
+      Note: This editor creates a local preview and saves a draft
+      in this browser. It does not publish projects to the live website.
+    </p>
+  </section>
+
+  <section class="card" id="quickAccess">
+    <h2>Quick Access</h2>
+    <p>Useful links for managing CYBERNAUT HUB.</p>
+
+    <a class="action"
+       href="https://github.com/cybernaut701-alt/CYBERNAUT-HUB"
+       target="_blank">REPOSITORY</a>
+
+    <a class="action"
+       href="https://github.com/cybernaut701-alt/CYBERNAUT-HUB/tree/main"
+       target="_blank">SOURCE FILES</a>
+
+    <a class="action"
+       href="https://github.com/cybernaut701-alt/CYBERNAUT-HUB/commits/main/"
+       target="_blank">COMMIT HISTORY</a>
+  </section>
+
+  <section class="card" id="settings">
+    <h2>System Settings</h2>
+    <p>Controller interface status:</p>
+    <div class="status">● Interface active</div>
+    <div class="status">● Hosting: GitHub Pages</div>
+    <div class="status">● Authentication: Not configured</div>
+    <div class="status">● Draft storage: This browser only</div>
+  </section>
+
+</main>
+
+<footer>
+  CYBERNAUT HUB CONTROL CENTER<br>
+  Personal project interface
+</footer>
+
+<script>
+/* MENU CONTROL */
+
+const menuToggle = document.getElementById("menuToggle");
+const adminMenu = document.getElementById("adminMenu");
+const adminOverlay = document.getElementById("adminOverlay");
+
+function closeMenu() {
+  adminMenu.classList.remove("open");
+  adminOverlay.style.display = "none";
+}
+
+menuToggle.addEventListener("click", function() {
+  adminMenu.classList.toggle("open");
+  adminOverlay.style.display =
+    adminMenu.classList.contains("open") ? "block" : "none";
+});
+
+adminOverlay.addEventListener("click", closeMenu);
+
+document.querySelectorAll(".menuLink").forEach(function(link) {
+  link.addEventListener("click", closeMenu);
+});
+
+
+/* LIVE CLOCK */
+
+function updateAdminClock() {
+  const now = new Date();
+
+  document.getElementById("adminClock").textContent =
+    now.toLocaleDateString("en-GB") + " | " +
+    now.toLocaleTimeString("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+}
+
+updateAdminClock();
+setInterval(updateAdminClock, 1000);
+
+
+/* GITHUB UPDATE MONITOR */
+
+async function loadGitHubUpdates() {
+  const status = document.getElementById("commitStatus");
+  const list = document.getElementById("commitList");
+
+  status.textContent = "Loading GitHub updates...";
+  list.textContent = "";
+
+  try {
+    const response = await fetch(
+      "https://api.github.com/repos/cybernaut701-alt/CYBERNAUT-HUB/commits?per_page=5",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("GitHub response: " + response.status);
+    }
+
+    const commits = await response.json();
+
+    status.textContent = "● GitHub updates loaded";
+
+    commits.forEach(function(commit) {
+      const item = document.createElement("p");
+      item.style.marginTop = "12px";
+
+      const message = document.createElement("strong");
+      message.textContent = commit.commit.message;
+
+      const date = document.createElement("small");
+      date.style.display = "block";
+      date.style.marginTop = "4px";
+      date.textContent =
+        new Date(commit.commit.author.date).toLocaleString();
+
+      item.appendChild(message);
+      item.appendChild(date);
+      list.appendChild(item);
+    });
+
+  } catch (error) {
+    status.textContent =
+      "Could not load updates. Check your connection and try again.";
+  }
+}
+
+
+/* LIVE WEBSITE CHECK */
+
+async function checkWebsite() {
+  const status = document.getElementById("siteStatus");
+
+  status.textContent = "Checking website...";
+
+  try {
+    const response = await fetch(
+      "https://cybernaut701-alt.github.io/CYBERNAUT-HUB/",
+      {
+        method: "HEAD",
+        cache: "no-store"
+      }
+    );
+
+    if (response.ok) {
+      status.textContent = "● Website reachable";
+    } else {
+      status.textContent =
+        "Website returned status: " + response.status;
+    }
+
+  } catch (error) {
+    status.textContent =
+      "Could not verify status. Open the website link to check manually.";
+  }
+}
+
+
+/* PROJECT DRAFT STORAGE */
+
+const projectName = document.getElementById("projectName");
+const projectDescription =
+  document.getElementById("projectDescription");
+
+function saveProjectDraft() {
+  const draft = {
+    name: projectName.value,
+    description: projectDescription.value
+  };
+
+  try {
+    localStorage.setItem(
+      "cybernautProjectDraft",
+      JSON.stringify(draft)
+    );
+
+    document.getElementById("draftStatus").textContent =
+      "● Draft saved on this device";
+
+  } catch (error) {
+    document.getElementById("draftStatus").textContent =
+      "Draft could not be saved in this browser.";
+  }
+}
+
+function previewProject() {
+  document.getElementById("previewName").textContent =
+    projectName.value.trim() || "Your project name";
+
+  document.getElementById("previewDescription").textContent =
+    projectDescription.value.trim() ||
+    "Your project description will appear here.";
+
+  saveProjectDraft();
+}
+
+function loadProjectDraft() {
+  try {
+    const saved = localStorage.getItem("cybernautProjectDraft");
+
+    if (!saved) return;
+
+    const draft = JSON.parse(saved);
+
+    projectName.value = draft.name || "";
+    projectDescription.value = draft.description || "";
+
+    document.getElementById("previewName").textContent =
+      draft.name || "Your project name";
+
+    document.getElementById("previewDescription").textContent =
+      draft.description ||
+      "Your project description will appear here.";
+
+    document.getElementById("draftStatus").textContent =
+      "● Previous draft restored";
+
+  } catch (error) {
+    document.getElementById("draftStatus").textContent =
+      "Could not restore the saved draft.";
+  }
+}
+
+function clearProjectDraft() {
+  try {
+    localStorage.removeItem("cybernautProjectDraft");
+
+    projectName.value = "";
+    projectDescription.value = "";
+
+    document.getElementById("previewName").textContent =
+      "Your project name";
+
+    document.getElementById("previewDescription").textContent =
+      "Your project description will appear here.";
+
+    document.getElementById("draftStatus").textContent =
+      "Draft cleared from this browser.";
+
+  } catch (error) {
+    document.getElementById("draftStatus").textContent =
+      "Could not clear the draft.";
+  }
+}
+
+/* Save automatically while typing */
+projectName.addEventListener("input", saveProjectDraft);
+projectDescription.addEventListener("input", saveProjectDraft);
+
+/* Restore previous draft */
+loadProjectDraft();
+</script>
+
+</body>
+</html>
