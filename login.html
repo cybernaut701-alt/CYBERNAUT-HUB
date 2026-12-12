@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CYBERNAUT HUB | Access Portal</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: white;
+  background:
+    radial-gradient(circle at 20% 20%, #073d37, transparent 40%),
+    radial-gradient(circle at 80% 80%, #092c3c, transparent 40%),
+    #03090d;
+  overflow: hidden;
+}
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image:
+    linear-gradient(#00e5a8 1px, transparent 1px),
+    linear-gradient(90deg, #00e5a8 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.login-box {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  padding: 35px 28px;
+  background: rgba(5, 17, 22, .94);
+  border: 1px solid rgba(0, 229, 168, .5);
+  border-radius: 18px;
+  box-shadow: 0 0 35px rgba(0, 229, 168, .12);
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #00e5a8;
+  border-radius: 15px;
+  color: #00e5a8;
+  font-size: 38px;
+  font-weight: bold;
+  box-shadow: 0 0 20px rgba(0,229,168,.2);
+}
+
+h1 {
+  text-align: center;
+  font-size: 23px;
+  letter-spacing: 3px;
+  color: #00e5a8;
+}
+
+.subtitle {
+  text-align: center;
+  color: #829d99;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 9px;
+  margin-bottom: 32px;
+}
+
+.status {
+  text-align: center;
+  color: #00e5a8;
+  font-size: 10px;
+  margin-bottom: 25px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  color: #a3bbb6;
+  font-size: 11px;
+  margin-bottom: 9px;
+  letter-spacing: 1px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #29443f;
+  background: #0b191e;
+  border-radius: 9px;
+  color: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: #00e5a8;
+  box-shadow: 0 0 10px rgba(0,229,168,.1);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 65px;
+}
+
+.show-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #00e5a8;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0 23px;
+  color: #8fa8a2;
+  font-size: 12px;
+}
+
+.remember input {
+  width: auto;
+  accent-color: #00e5a8;
+}
+
+.signin {
+  width: 100%;
+  padding: 15px;
+  background: #00e5a8;
+  color: #03100c;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.signin:active {
+  transform: scale(.98);
+}
+
+.notice {
+  text-align: center;
+  color: #819994;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 22px;
+}
+
+.footer {
+  text-align: center;
+  color: #526d68;
+  font-size: 10px;
+  margin-top: 27px;
+  letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+
+<div class="login-box">
+
+  <div class="logo">C</div>
+
+  <h1>CYBERNAUT HUB</h1>
+  <p class="subtitle">ADVANCED ACCESS PORTAL</p>
+
+  <p class="status">● SYSTEM INTERFACE ONLINE</p>
+
+  <form id="loginForm">
+
+    <div class="field">
+      <label>ADMIN USERNAME</label>
+      <input
+        type="text"
+        placeholder="Enter username"
+        autocomplete="username"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label>ACCESS PASSWORD</label>
+
+      <div class="password-wrap">
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="button"
+          class="show-password"
+          id="togglePassword">
+          SHOW
+        </button>
+      </div>
+    </div>
+
+    <label class="remember">
+      <input type="checkbox">
+      Remember me
+    </label>
+
+    <button class="signin" type="submit">
+      SIGN IN
+    </button>
+
+  </form>
+
+  <p class="notice">
+    Authentication is not connected yet.
+    Do not enter a real password.
+  </p>
+
+  <div class="footer">
+    CYBERNAUT HUB © 2026
+  </div>
+
+</div>
+
+<script>
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+
+toggle.addEventListener("click", function() {
+  if (password.type === "password") {
+    password.type = "text";
+    toggle.textContent = "HIDE";
+  } else {
+    password.type = "password";
+    toggle.textContent = "SHOW";
+  }
+});
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+  alert("Authentication is not connected yet.");
+});
+</script>
+
+</body>
+</html>
