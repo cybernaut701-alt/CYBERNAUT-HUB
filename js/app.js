@@ -49,10 +49,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
         link.addEventListener("click", function (event) {
 
-            const target = this.getAttribute("href");
-            const pageId = pageMap[target];
+      
+const target = this.getAttribute("href");
 
-            if (!pageId) return;
+if (target === "#connect") {
+    event.preventDefault();
+    closeSidebar();
+
+    const connectSection = document.getElementById("connect");
+
+    if (connectSection) {
+        connectSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    return;
+}
+
+const pageId = pageMap[target];
+
+if (!pageId) return;
+
 
             const selectedPage = document.getElementById(pageId);
 
