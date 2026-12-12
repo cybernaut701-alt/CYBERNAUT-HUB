@@ -2519,3 +2519,316 @@ textarea,
     position: relative;
     z-index: 2;
 }
+
+/* ===== CYBERNAUT CONNECT SECTION ===== */
+
+.connect-section {
+    padding: 55px 22px;
+    margin: 35px 0;
+    background: linear-gradient(135deg, rgba(5, 15, 30, 0.96), rgba(10, 5, 25, 0.96));
+    border: 1px solid rgba(0, 255, 220, 0.18);
+    border-radius: 18px;
+}
+
+.connect-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-tag {
+    color: #00ffe1;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.connect-header h2 {
+    color: #ffffff;
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.connect-header p {
+    color: #9aaabd;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.connect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.connect-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 19px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(0, 255, 220, 0.2);
+    border-radius: 14px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.connect-card:hover {
+    transform: translateY(-5px);
+    border-color: #00ffe1;
+    box-shadow: 0 0 20px rgba(0, 255, 220, 0.15);
+}
+
+.connect-icon {
+    color: #00ffe1;
+    font-size: 30px;
+    width: 35px;
+    text-align: center;
+}
+
+.connect-card h3 {
+    color: #ffffff;
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.connect-card p {
+    color: #9aaabd;
+    font-size: 12px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.connect-arrow {
+    color: #00ffe1;
+    margin-left: auto;
+    font-size: 20px;
+}
+
+.instagram:hover {
+    border-color: #e1306c;
+}
+
+.tiktok:hover {
+    border-color: #25f4ee;
+}
+
+.email:hover {
+    border-color: #00ffe1;
+}
+
+@media (max-width: 480px) {
+    .connect-section {
+        padding: 35px 14px;
+    }
+
+    .connect-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== END CONNECT SECTION ===== */
+
+/* ===== CYBERNAUT IDENTITY PANEL ===== */
+
+.identity-panel {
+    margin: 35px 0;
+    padding: 28px 22px;
+    background: linear-gradient(135deg, #071522, #0b1020, #071b20);
+    border: 1px solid rgba(0, 255, 220, 0.22);
+    border-radius: 18px;
+}
+
+.identity-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.identity-header h2 {
+    color: #ffffff;
+    font-size: 23px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.identity-header p {
+    color: #9aabba;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.identity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.identity-card {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(0, 255, 220, 0.15);
+    border-radius: 13px;
+    transition: 0.3s ease;
+}
+
+.identity-card:hover {
+    transform: translateY(-4px);
+    border-color: #00ffe1;
+    box-shadow: 0 0 18px rgba(0, 255, 220, 0.12);
+}
+
+.identity-icon {
+    display: inline-block;
+    color: #00ffe1;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.identity-card h3 {
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.identity-card p {
+    color: #9aabba;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.identity-quote {
+    text-align: center;
+    margin-top: 25px;
+    padding: 20px 10px;
+    border-top: 1px solid rgba(0, 255, 220, 0.15);
+}
+
+.identity-quote span {
+    color: #00ffe1;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.identity-quote h3 {
+    color: #ffffff;
+    letter-spacing: 3px;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+    .identity-panel {
+        padding: 22px 14px;
+    }
+
+    .identity-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== END IDENTITY PANEL ===== */
+
+/* ===== CYBERNAUT SKILL MATRIX ===== */
+
+.skill-matrix {
+    margin: 35px 0;
+    padding: 28px 22px;
+    background: linear-gradient(135deg, #071522, #0b1020, #071b20);
+    border: 1px solid rgba(0,255,220,0.22);
+    border-radius: 18px;
+}
+
+.skill-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.skill-header h2 {
+    color: #ffffff;
+    font-size: 23px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.skill-header p {
+    color: #9aabba;
+    font-size: 13px;
+}
+
+.skill-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.skill-item {
+    padding: 17px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(0,255,220,0.15);
+    border-radius: 12px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 13px;
+    flex-wrap: wrap;
+}
+
+.skill-info span:first-child {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.skill-status {
+    color: #00ffe1;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.skill-track {
+    height: 5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #00a99a, #00ffe1);
+    border-radius: 10px;
+    opacity: 0.35;
+}
+
+.skill-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(0,255,220,0.15);
+    color: #00ffe1;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 480px) {
+    .skill-matrix {
+        padding: 22px 14px;
+    }
+
+    .skill-list {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-footer {
+        flex-direction: column;
+    }
+}
+
+/* ===== END SKILL MATRIX ===== */
