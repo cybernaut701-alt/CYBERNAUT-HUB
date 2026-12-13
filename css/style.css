@@ -2832,3 +2832,1336 @@ textarea,
 }
 
 /* ===== END SKILL MATRIX ===== */
+
+/* ===== CYBERNAUT LIVE STUDIO ===== */
+
+.live-studio {
+    margin: 35px 0;
+    padding: 25px 20px;
+    background: linear-gradient(135deg, #061a16, #071522, #061a16);
+    border: 1px solid rgba(0,255,180,0.35);
+    border-radius: 18px;
+    box-shadow: 0 0 20px rgba(0,255,180,0.07);
+}
+
+.live-studio-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.live-studio-header h2 {
+    color: #00ffb3;
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.live-studio-header p {
+    color: #91aaa5;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.live-screen {
+    padding: 15px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(0,255,180,0.2);
+    border-radius: 14px;
+}
+
+.live-screen-top,
+.broadcast-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #00ffb3;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 8px 3px;
+}
+
+#broadcastStatus {
+    color: #ff6262;
+}
+
+.screen-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #020807;
+    border: 1px solid rgba(0,255,180,0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#screenPreview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+}
+
+#screenPlaceholder {
+    text-align: center;
+    color: #00ffb3;
+    padding: 15px;
+}
+
+#screenPlaceholder span {
+    font-size: 40px;
+}
+
+#screenPlaceholder h3 {
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+#screenPlaceholder p {
+    color: #819b94;
+    font-size: 11px;
+}
+
+.broadcast-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.broadcast-controls button {
+    flex: 1;
+    min-width: 130px;
+    padding: 13px 10px;
+    border: 1px solid #00ffb3;
+    border-radius: 9px;
+    background: rgba(0,255,179,0.1);
+    color: #00ffb3;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#stopScreenShare {
+    border-color: #ff6262;
+    color: #ff6262;
+    background: rgba(255,80,80,0.08);
+}
+
+.broadcast-controls button:disabled {
+    opacity: 0.35;
+}
+
+.broadcast-info {
+    margin-top: 10px;
+    border-top: 1px solid rgba(0,255,180,0.15);
+}
+
+/* ===== END LIVE STUDIO ===== */
+
+/* ===== CYBERNAUT LIVE CHAT ===== */
+
+.live-chat-section {
+    margin: 30px 0;
+    padding: 22px;
+    background: #07110f;
+    border: 1px solid rgba(0,255,170,0.25);
+    border-radius: 14px;
+}
+
+.live-chat-header {
+    margin-bottom: 20px;
+}
+
+.live-chat-header h2 {
+    color: #00ffb3;
+    margin: 10px 0;
+}
+
+.live-chat-header p {
+    color: #9aafa7;
+}
+
+.live-chat-window {
+    background: #0b1714;
+    border: 1px solid #183d30;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.chat-topbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    color: #00ffb3;
+    border-bottom: 1px solid #183d30;
+    font-size: 12px;
+}
+
+.chat-messages {
+    height: 280px;
+    overflow-y: auto;
+    padding: 18px;
+    color: #d5e5df;
+}
+
+.chat-welcome {
+    color: #81988e;
+    font-size: 13px;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #183d30;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    color: white;
+    background: #10231d;
+    border: 1px solid #24533f;
+    border-radius: 7px;
+    outline: none;
+}
+
+.chat-input-area button {
+    padding: 12px 18px;
+    background: #00c98b;
+    color: #00140d;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+/* ===== END LIVE CHAT ===== */
+/* ===== CYBERNAUT TIKTOK LIVE CHAT OVERLAY ===== */
+
+.screen-preview {
+    position: relative;
+    overflow: hidden;
+}
+
+.live-chat-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 12px;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.12),
+        transparent 35%,
+        rgba(0,0,0,0.55)
+    );
+}
+
+.live-chat-overlay .chat-topbar {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 8px 10px;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid rgba(0,255,179,0.25);
+    border-radius: 8px;
+}
+
+.live-chat-overlay .chat-messages {
+    height: auto;
+    max-height: 65%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 0;
+}
+
+.chat-message-bubble {
+    width: fit-content;
+    max-width: 85%;
+    padding: 7px 11px;
+    background: rgba(0,0,0,0.65);
+    border-radius: 12px;
+    font-size: 12px;
+    animation: chatCommentIn 0.35s ease;
+}
+
+@keyframes chatCommentIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chat-input-area {
+    position: relative;
+    z-index: 6;
+    flex-wrap: wrap;
+    background: #081510;
+    border: 1px solid #24533f;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.chat-input-area input {
+    font-size: 12px;
+}
+
+/* ===== END TIKTOK LIVE OVERLAY ===== */
+/* ===== LIVE FLOATING HEARTS ===== */
+
+.send-heart-btn {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    pointer-events: auto;
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    background: rgba(0,0,0,0.7);
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 8;
+}
+
+.floating-heart {
+    position: absolute;
+    right: 20px;
+    bottom: 15px;
+    font-size: 24px;
+    z-index: 7;
+    pointer-events: none;
+    animation: heartRise 2.5s ease-out forwards;
+}
+
+@keyframes heartRise {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.7);
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-220px) scale(1.5);
+    }
+}
+
+/* ===== END FLOATING HEARTS ===== */
+
+/* ===== CYBERNAUT LIVE REACTION BAR ===== */
+
+.screen-preview {
+    position: relative;
+    overflow: hidden;
+}
+
+.live-chat-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.25),
+        transparent 35%,
+        rgba(0,0,0,0.45)
+    );
+}
+
+.live-chat-overlay .chat-topbar {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 7px 10px;
+    background: rgba(0,0,0,0.65);
+    border-radius: 8px;
+}
+
+.live-chat-overlay .chat-messages {
+    height: auto;
+    max-height: 55%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 0 42px;
+}
+
+.chat-message-bubble {
+    font-size: 11px;
+    padding: 6px 9px;
+    max-width: 85%;
+    animation: chatCommentIn .35s ease;
+}
+
+.reaction-bar {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    max-width: 190px;
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.reaction-btn {
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    border: 1px solid rgba(0,255,179,.35);
+    border-radius: 50%;
+    background: rgba(0,0,0,.75);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reaction-btn:active {
+    transform: scale(.85);
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: 38px;
+    right: 25px;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 9;
+    animation: heartRise 2.5s ease-out forwards;
+}
+
+@keyframes heartRise {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(.7);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-190px) scale(1.3);
+    }
+}
+
+/* ===== END REACTION BAR ===== */
+/* ===== IMPROVED LIVE EMOJI ANIMATION ===== */
+
+.floating-reactions {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: 38px;
+    font-size: 17px;
+    pointer-events: none;
+    z-index: 12;
+    animation: heartRise 2.5s ease-out forwards;
+}
+
+@keyframes heartRise {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6) rotate(-10deg);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-190px) scale(1.2) rotate(15deg);
+    }
+}
+
+/* ===== END IMPROVED ANIMATION ===== */
+/* LIVE VIDEO COMMENT INPUT */
+
+.screen-preview {
+    position: relative;
+}
+
+.screen-preview .chat-input-area {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    z-index: 20;
+    display: flex;
+    gap: 5px;
+    margin: 0;
+    padding: 7px;
+    background: rgba(0,0,0,0.88);
+    border: 1px solid #00ffb3;
+    border-radius: 10px;
+    pointer-events: auto;
+}
+
+.screen-preview .chat-input-area input {
+    min-width: 0;
+    flex: 1;
+    font-size: 11px;
+}
+
+.screen-preview .chat-input-area button {
+    font-size: 10px;
+    padding: 7px;
+}
+/* LIVE COMMENTS DISPLAY AREA */
+
+.live-chat-overlay .chat-messages {
+    position: absolute;
+    left: 10px;
+    right: 55px;
+    bottom: 55px;
+    max-height: 55%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 5px;
+    scrollbar-width: none;
+}
+
+.live-chat-overlay .chat-message-bubble {
+    font-size: 11px;
+    padding: 7px 10px;
+    background: rgba(0,0,0,0.72);
+    border-radius: 12px;
+    max-width: 95%;
+    overflow-wrap: anywhere;
+}
+/* CYBERNAUT LIVE LIKE BUTTONS */
+
+.reaction-bar {
+    position: absolute;
+    right: 8px;
+    bottom: 55px;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-width: 38px;
+}
+
+.reaction-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.8);
+    border: 1px solid #00ffb3;
+}
+
+.reaction-btn:active {
+    transform: scale(0.8);
+}
+
+.floating-heart {
+    font-size: 18px;
+}
+/* JOIN LIVE BUTTON */
+
+.join-live-container {
+    text-align: center;
+    margin: 22px 0;
+}
+
+.join-live-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    color: #00ffb3;
+    background: #071a13;
+    border: 1px solid #00ffb3;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    box-shadow: 0 0 14px rgba(0,255,179,.15);
+}
+
+.join-live-dot {
+    width: 9px;
+    height: 9px;
+    background: red;
+    border-radius: 50%;
+    animation: livePulse 1s infinite;
+}
+
+.join-live-button:hover {
+    background: #00ffb3;
+    color: #00150e;
+}
+
+.join-live-container p {
+    color: #9aafa5;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+@keyframes livePulse {
+    50% { opacity: .3; }
+}
+
+/* ===== CYBERNAUT LIVE VIEWER PAGE ===== */
+
+.cyber-live-page {
+    margin: 0;
+    padding: 0;
+    background: #020807;
+    color: #eafff7;
+    font-family: Arial, sans-serif;
+}
+
+.viewer-live {
+    width: 100%;
+    max-width: 650px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 12px;
+    box-sizing: border-box;
+    background: #06110e;
+}
+
+.viewer-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.live-back {
+    color: #00ffb3;
+    font-size: 27px;
+    text-decoration: none;
+}
+
+.live-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-right: auto;
+}
+
+.live-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #063d2d;
+    border: 2px solid #00ffb3;
+    color: #00ffb3;
+    font-weight: bold;
+}
+
+.live-profile strong,
+.live-profile small {
+    display: block;
+}
+
+.live-profile small {
+    color: #8ca99b;
+    margin-top: 3px;
+}
+
+.live-status {
+    color: #ff5555;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.live-statistics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px 5px;
+    border-top: 1px solid #174b38;
+    border-bottom: 1px solid #174b38;
+}
+
+.live-statistics div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.live-statistics strong {
+    color: #00ffb3;
+    font-size: 19px;
+}
+
+.live-statistics small {
+    color: #91a99e;
+    font-size: 9px;
+}
+
+#followButton {
+    background: #00d99a;
+    color: #001b12;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 13px;
+    font-weight: bold;
+}
+
+.viewer-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #000;
+    border: 1px solid #174b38;
+}
+
+.viewer-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.viewer-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #00ffb3;
+    text-align: center;
+    background: #07140f;
+}
+
+.viewer-placeholder span {
+    font-size: 42px;
+}
+
+.viewer-placeholder p {
+    color: #9aafa5;
+    font-size: 12px;
+}
+
+.viewer-comments {
+    position: absolute;
+    left: 10px;
+    bottom: 65px;
+    width: 75%;
+    max-height: 42%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    z-index: 5;
+}
+
+.viewer-comments .chat-message-bubble {
+    width: fit-content;
+    max-width: 95%;
+    padding: 7px 10px;
+    border-radius: 12px;
+    background: rgba(0,0,0,.72);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.viewer-reactions {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 8;
+}
+
+.viewer-emoji-bar {
+    position: absolute;
+    right: 8px;
+    bottom: 65px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 10;
+}
+
+.viewer-emoji-bar .reaction-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.8);
+    border: 1px solid #00ffb3;
+    font-size: 16px;
+}
+
+.viewer-video .floating-heart {
+    bottom: 30px;
+}
+
+.viewer-live > .chat-input-area {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 8px;
+    background: #102019;
+    border: 1px solid #176b50;
+    border-radius: 12px;
+}
+
+.viewer-live > .chat-input-area input {
+    min-width: 0;
+    flex: 1;
+    font-size: 11px;
+}
+
+.viewer-live > .chat-input-area button {
+    background: #00d99a;
+    color: #001b12;
+    border: 0;
+    border-radius: 7px;
+    padding: 8px;
+    font-weight: bold;
+}
+
+.viewer-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 4px;
+    color: #668779;
+    font-size: 9px;
+}
+
+/* ===== END CYBERNAUT LIVE VIEWER ===== */
+/* CYBERNAUT JOIN LIVE BUTTON */
+
+.join-live-area {
+    text-align: center;
+    margin: 20px 0;
+    padding: 18px 10px;
+}
+
+.join-live-btn {
+    display: inline-block;
+    padding: 13px 22px;
+    background: #00e69a;
+    color: #00150e;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,255,179,0.3);
+    transition: 0.3s;
+}
+
+.join-live-btn:hover {
+    background: #00ffb3;
+    box-shadow: 0 0 25px rgba(0,255,179,0.6);
+    transform: translateY(-2px);
+}
+
+.join-live-area p {
+    color: #8ca99b;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+/* =================================
+   CYBERNAUT LIVE STUDIO - CLEAN DESIGN
+================================= */
+
+.live-studio {
+    margin-top: 30px;
+}
+
+.live-studio-header {
+    margin-bottom: 20px;
+}
+
+.live-screen {
+    background: #06110e;
+    border: 1px solid #087653;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 0 20px rgba(0,255,179,0.07);
+}
+
+.live-screen-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    color: #00ffb3;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#broadcastStatus {
+    color: #ff6262;
+}
+
+.screen-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 190px;
+    overflow: hidden;
+    border: 1px solid #087653;
+    border-radius: 12px;
+    background: #020806;
+}
+
+#screenPreview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+}
+
+#screenPlaceholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #00ffb3;
+}
+
+#screenPlaceholder span {
+    font-size: 38px;
+}
+
+#screenPlaceholder p {
+    color: #91a99e;
+    font-size: 12px;
+}
+
+.broadcast-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.broadcast-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #174b38;
+    color: #00ffb3;
+    font-size: 11px;
+}
+
+.join-live-area {
+    text-align: center;
+    margin: 22px 0;
+    padding: 16px 10px;
+}
+
+.join-live-btn {
+    display: inline-block;
+    padding: 14px 22px;
+    background: #00e69a;
+    color: #00150e;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 9px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(0,255,179,0.25);
+}
+
+.join-live-area p {
+    color: #91a99e;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   CYBERNAUT LIVE VIEW - COMPLETE DESIGN
+   Instagram / TikTok Live Inspired
+========================================== */
+
+.cyber-live-page {
+    margin: 0;
+    padding: 0;
+    background: #020605;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.viewer-live {
+    width: 100%;
+    max-width: 650px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 12px;
+    box-sizing: border-box;
+    background: #06100d;
+}
+
+/* TOP HEADER */
+
+.viewer-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.live-back {
+    color: #00ffb3;
+    font-size: 28px;
+    text-decoration: none;
+}
+
+.live-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+}
+
+.live-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #063d2d;
+    border: 2px solid #00ffb3;
+    color: #00ffb3;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.live-profile strong,
+.live-profile small {
+    display: block;
+}
+
+.live-profile small {
+    color: #91a99e;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.live-status {
+    background: #ed243d;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* LIVE STATISTICS */
+
+.live-statistics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px 5px;
+    border-top: 1px solid #174b38;
+    border-bottom: 1px solid #174b38;
+}
+
+.live-statistics div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.live-statistics strong {
+    color: #00ffb3;
+    font-size: 20px;
+}
+
+.live-statistics small {
+    color: #91a99e;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+#followButton {
+    background: #00e69a;
+    color: #00150e;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-weight: bold;
+}
+
+/* MAIN LIVE VIDEO */
+
+.viewer-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 14;
+    margin-top: 13px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #000;
+    border: 1px solid #087653;
+    box-shadow: 0 0 22px rgba(0,255,179,0.08);
+}
+
+.viewer-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* WAITING SCREEN */
+
+.viewer-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #00ffb3;
+    background: radial-gradient(circle, #103426, #020806 75%);
+    z-index: 1;
+}
+
+.viewer-placeholder span {
+    font-size: 55px;
+}
+
+.viewer-placeholder h2 {
+    letter-spacing: 3px;
+}
+
+.viewer-placeholder p {
+    color: #a2b8ad;
+    font-size: 12px;
+}
+
+/* COMMENTS ON VIDEO */
+
+.viewer-comments {
+    position: absolute;
+    left: 12px;
+    bottom: 75px;
+    width: 78%;
+    max-height: 43%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    z-index: 5;
+}
+
+.viewer-comments .chat-message-bubble {
+    width: fit-content;
+    max-width: 95%;
+    padding: 9px 12px;
+    border-radius: 13px;
+    background: rgba(0,0,0,0.72);
+    color: #ffffff;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.chat-welcome {
+    width: fit-content;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.7);
+    color: #ffffff;
+    font-size: 12px;
+}
+
+/* FLOATING EMOJI AREA */
+
+.viewer-reactions {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: 5px;
+    font-size: 44px;
+    line-height: 1;
+    pointer-events: none;
+    animation: cybernautLiveEmoji 3.2s ease-out forwards;
+    filter: drop-shadow(0 0 9px rgba(0,255,179,0.4));
+    will-change: transform, opacity;
+}
+
+@keyframes cybernautLiveEmoji {
+    0% {
+        transform: translateY(0) scale(0.4) rotate(-12deg);
+        opacity: 0;
+    }
+
+    12% {
+        transform: translateY(-35px) scale(1.4) rotate(8deg);
+        opacity: 1;
+    }
+
+    45% {
+        transform: translateY(-180px) scale(1.8) rotate(-8deg);
+        opacity: 1;
+    }
+
+    75% {
+        transform: translateY(-310px) scale(1.5) rotate(10deg);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(-440px) scale(1.1);
+        opacity: 0;
+    }
+}
+
+/* EMOJI BUTTONS */
+
+.viewer-emoji-bar {
+    position: absolute;
+    right: 10px;
+    bottom: 65px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    z-index: 25;
+}
+
+.viewer-emoji-bar .reaction-btn {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.82);
+    border: 1px solid #00ffb3;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.viewer-emoji-bar .reaction-btn:active {
+    transform: scale(1.3);
+}
+
+/* CHAT INPUT */
+
+.viewer-live > .chat-input-area {
+    display: flex;
+    gap: 7px;
+    margin-top: 12px;
+    padding: 9px;
+    background: #102019;
+    border: 1px solid #176b50;
+    border-radius: 12px;
+}
+
+.viewer-live > .chat-input-area input {
+    min-width: 0;
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 8px;
+    background: #07130e;
+    border: 1px solid #24533f;
+    border-radius: 8px;
+    color: white;
+    font-size: 12px;
+    outline: none;
+}
+
+.viewer-live > .chat-input-area input::placeholder {
+    color: #829b8e;
+}
+
+.viewer-live > .chat-input-area button {
+    background: #00d99a;
+    color: #001b12;
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+.viewer-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 18px 4px;
+    color: #668779;
+    font-size: 9px;
+}
+
+/* SMALL PHONE SUPPORT */
+
+@media (max-width: 380px) {
+    .live-statistics strong {
+        font-size: 17px;
+    }
+
+    .viewer-live {
+        padding: 9px;
+    }
+
+    .viewer-emoji-bar .reaction-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .floating-heart {
+        font-size: 40px;
+    }
+}
