@@ -209,120 +209,291 @@ overviewCards.forEach(function(card) {
 });
 
 
-/* ===== CYBERNAUT LIVEKIT SCREEN BROADCAST ===== */
+/* ===== CYBERNAUT CAMERA + SCREEN LIVE ===== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const startBtn = document.getElementById("startScreenShare");
-    const stopBtn = document.getElementById("stopScreenShare");
-    const screenPreview = document.getElementById("screenPreview");
-    const placeholder = document.getElementById("screenPlaceholder");
-    const status = document.getElementById("broadcastStatus");
+    const startCameraBtn =
+        document.getElementById("startCameraLive");
 
-    if (!startBtn || !stopBtn || !screenPreview) return;
+    const stopCameraBtn =
+        document.getElementById("stopCameraLive");
+
+    const startScreenBtn =
+        document.getElementById("startScreenShare");
+
+    const stopScreenBtn =
+        document.getElementById("stopScreenShare");
+
+    const preview =
+        document.getElementById("screenPreview");
+
+    const placeholder =
+        document.getElementById("screenPlaceholder");
+
+    const status =
+        document.getElementById("broadcastStatus");
+
+    if (!startCameraBtn || !startScreenBtn || !preview) {
+        return;
+    }
 
     let room = null;
+    let cameraTracks = [];
     let screenTracks = [];
+    let hostCode = null;
 
-    startBtn.addEventListener("click", async function () {
+    function updateStatus() {
+        if (cameraTracks.length && screenTracks.length) {
+            status.textContent = "● CAMERA + SCREEN LIVE";
+            status.style.color = "#00ffb3";
+        } else if (cameraTracks.length) {
+            status.textContent = "● CAMERA LIVE";
+            status.style.color = "#00ffb3";
+        } else if (screenTracks.length) {
+            status.textContent = "● SCREEN LIVE";
+            status.style.color = "#00ffb3";
+        } else {
+            status.textContent = "● OFFLINE";
+            status.style.color = "#ff6262";
+        }
+    }
 
-        try {
-            const hostCode = prompt("Enter your CYBERNAUT host code:");
+    function showPreview(track) {
+        if (!track || track.kind !== "video") return;
 
-            if (!hostCode) return;
+        preview.srcObject = new MediaStream([
+            track.mediaStreamTrack
+        ]);
 
-            const client = window.cybernautSupabase;
+        preview.style.display = "block";
 
-            if (!client || !window.LivekitClient) {
-                alert("LiveKit or Supabase is not ready.");
-                return;
+        if (placeholder) {
+            placeholder.style.display = "none";
+        }
+
+        preview.play().catch(console.warn);
+    }
+
+    async function connectHost() {
+
+        if (room) return;
+
+        const LK = window.LivekitClient;
+        const client = window.cybernautSupabase;
+
+        if (!LK || !client) {
+            throw new Error(
+                "LiveKit or Supabase SDK is unavailable."
+            );
+        }
+
+        if (!hostCode) {
+            hostCode = prompt("Enter your CYBERNAUT host code:");
+        }
+
+        if (!hostCode) {
+            throw new Error("Host access cancelled.");
+        }
+
+        const { data, error } =
+            await client.functions.invoke("livekit-token", {
+                body: {
+                    username: "_cybernaut",
+                    role: "host",
+                    hostCode: hostCode
+                }
+            });
+
+        if (error || !data || !data.token) {
+            throw new Error(
+                data?.debug ||
+                data?.error ||
+                error?.message ||
+                "Unable to create host token."
+            );
+        }
+
+        room = new LK.Room();
+
+        await room.connect(data.serverUrl, data.token);
+    }
+
+    async function stopTracks(tracks) {
+
+        for (const track of tracks) {
+            try {
+                if (room) {
+                    await room.localParticipant
+                        .unpublishTrack(track);
+                }
+
+                track.stop();
+            } catch (error) {
+                console.warn(error);
+            }
+        }
+    }
+
+    async function closeRoomIfEmpty() {
+
+        if (!cameraTracks.length && !screenTracks.length) {
+
+            if (room) {
+                await room.disconnect();
+                room = null;
             }
 
-            startBtn.disabled = true;
-            status.textContent = "CONNECTING...";
+            hostCode = null;
 
-            const { data, error } = await client.functions.invoke(
-                "livekit-token",
-                {
-                    body: {
-                        username: "_cybernaut",
-                        role: "host",
-                        hostCode: hostCode
-                    }
+            preview.srcObject = null;
+            preview.style.display = "none";
+
+            if (placeholder) {
+                placeholder.style.display = "block";
+            }
+        }
+
+        updateStatus();
+    }
+
+    // CAMERA LIVE
+    startCameraBtn.addEventListener("click", async function () {
+
+        try {
+            startCameraBtn.disabled = true;
+
+            await connectHost();
+
+            const LK = window.LivekitClient;
+
+            cameraTracks = await LK.createLocalTracks({
+                audio: true,
+                video: {
+                    facingMode: "user"
                 }
+            });
+
+            for (const track of cameraTracks) {
+                await room.localParticipant.publishTrack(track);
+
+                if (track.kind === "video") {
+                    showPreview(track);
+                }
+            }
+
+            stopCameraBtn.disabled = false;
+            updateStatus();
+
+        } catch (error) {
+            console.error("Camera LIVE error:", error);
+            alert("CAMERA ERROR: " + error.message);
+
+            await stopTracks(cameraTracks);
+            cameraTracks = [];
+
+            await closeRoomIfEmpty();
+
+        } finally {
+            startCameraBtn.disabled = false;
+        }
+    });
+
+    // STOP CAMERA
+    stopCameraBtn.addEventListener("click", async function () {
+
+        stopCameraBtn.disabled = true;
+
+        await stopTracks(cameraTracks);
+        cameraTracks = [];
+
+        if (screenTracks.length) {
+            const screenVideo = screenTracks.find(
+                track => track.kind === "video"
             );
 
-              if (error || !data || !data.token) {
-    console.error("SUPABASE TOKEN ERROR:", error, data);
-    throw new Error(
-        error?.message || data?.error || "Token was not returned"
-    );
-}
+            if (screenVideo) showPreview(screenVideo);
+        }
 
-            room = new window.LivekitClient.Room();
+        await closeRoomIfEmpty();
+        stopCameraBtn.disabled = true;
+    });
 
-            await room.connect(data.serverUrl, data.token);
+    // SCREEN SHARE
+    startScreenBtn.addEventListener("click", async function () {
+
+        try {
+            startScreenBtn.disabled = true;
+
+            await connectHost();
+
+            const LK = window.LivekitClient;
 
             screenTracks =
-                await window.LivekitClient.createLocalScreenTracks({
+                await LK.createLocalScreenTracks({
                     audio: false
                 });
 
             for (const track of screenTracks) {
                 await room.localParticipant.publishTrack(track);
+
+                if (track.kind === "video") {
+                    showPreview(track);
+
+                    track.mediaStreamTrack.addEventListener(
+                        "ended",
+                        stopScreenShare
+                    );
+                }
             }
 
-            const videoTrack = screenTracks.find(
-                track => track.kind === "video"
-            );
-
-            if (videoTrack) {
-                screenPreview.srcObject = new MediaStream([
-                    videoTrack.mediaStreamTrack
-                ]);
-                screenPreview.style.display = "block";
-                if (placeholder) placeholder.style.display = "none";
-
-                videoTrack.mediaStreamTrack.addEventListener(
-                    "ended",
-                    stopBroadcast
-                );
-            }
-
-            status.textContent = "● LIVE BROADCAST";
-            status.style.color = "#00ffb3";
-            stopBtn.disabled = false;
+            stopScreenBtn.disabled = false;
+            updateStatus();
 
         } catch (error) {
-            console.error("Broadcast error:", error);
-alert("ERROR: " + error.message);
-            await stopBroadcast();
+            console.error("Screen Share error:", error);
+
+            alert(
+                "SCREEN SHARE ERROR: " +
+                error.message
+            );
+
+            await stopTracks(screenTracks);
+            screenTracks = [];
+
+            await closeRoomIfEmpty();
+
+        } finally {
+            startScreenBtn.disabled = false;
         }
     });
 
-    async function stopBroadcast() {
+    // STOP SCREEN SHARE
+    async function stopScreenShare() {
 
-        screenTracks.forEach(track => track.stop());
+        stopScreenBtn.disabled = true;
+
+        await stopTracks(screenTracks);
         screenTracks = [];
 
-        if (room) {
-            await room.disconnect();
-            room = null;
+        if (cameraTracks.length) {
+            const cameraVideo = cameraTracks.find(
+                track => track.kind === "video"
+            );
+
+            if (cameraVideo) showPreview(cameraVideo);
         }
 
-        screenPreview.srcObject = null;
-        screenPreview.style.display = "none";
-
-        if (placeholder) placeholder.style.display = "block";
-
-        status.textContent = "● OFFLINE";
-        status.style.color = "#ff6262";
-
-        startBtn.disabled = false;
-        stopBtn.disabled = true;
+        await closeRoomIfEmpty();
+        stopScreenBtn.disabled = true;
     }
 
-    stopBtn.addEventListener("click", stopBroadcast);
+    stopScreenBtn.addEventListener(
+        "click",
+        stopScreenShare
+    );
+
+    updateStatus();
 
 });
 
@@ -582,13 +753,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+
 /* ===== CYBERNAUT LIVE VIEWER ===== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const viewerVideo = document.getElementById("viewerVideo");
+    const viewerVideo =
+        document.getElementById("viewerVideo");
 
     if (!viewerVideo) return;
+
+    let viewerRoom = null;
+    const audioElements = [];
 
     async function joinLiveBroadcast() {
 
@@ -597,51 +773,115 @@ document.addEventListener("DOMContentLoaded", function () {
             const LK = window.LivekitClient;
 
             if (!client || !LK) {
-                throw new Error("LiveKit or Supabase SDK unavailable");
+                throw new Error(
+                    "LiveKit or Supabase SDK unavailable."
+                );
             }
 
-            const username = "viewer_" +
+            const username =
+                "viewer_" +
                 Math.random().toString(36).slice(2, 8);
 
-            const { data, error } = await client.functions.invoke(
-                "livekit-token",
-                {
-                    body: {
-                        username: username,
-                        role: "viewer"
+            const { data, error } =
+                await client.functions.invoke(
+                    "livekit-token",
+                    {
+                        body: {
+                            username: username,
+                            role: "viewer"
+                        }
                     }
-                }
-            );
+                );
 
             if (error || !data || !data.token) {
-                throw new Error("Unable to join live broadcast");
+                throw new Error(
+                    data?.debug ||
+                    data?.error ||
+                    error?.message ||
+                    "Unable to join live."
+                );
             }
 
-            const room = new LK.Room();
+            viewerRoom = new LK.Room();
 
-            await room.connect(data.serverUrl, data.token);
-
-            room.on(LK.RoomEvent.TrackSubscribed,
-                function (track) {
+            viewerRoom.on(
+                LK.RoomEvent.TrackSubscribed,
+                function (track, publication, participant) {
 
                     if (track.kind === "video") {
-                        viewerVideo.srcObject =
-                            new MediaStream([
-                                track.mediaStreamTrack
-                            ]);
 
+                        track.attach(viewerVideo);
+
+                        viewerVideo.autoplay = true;
+                        viewerVideo.playsInline = true;
                         viewerVideo.style.display = "block";
+
                         viewerVideo.play().catch(console.warn);
                     }
+
+                    if (track.kind === "audio") {
+
+                        const audio = document.createElement("audio");
+
+                        audio.autoplay = true;
+                        audio.playsInline = true;
+
+                        document.body.appendChild(audio);
+
+                        track.attach(audio);
+
+                        audioElements.push(audio);
+
+                        audio.play().catch(console.warn);
+                    }
+
+                    console.log(
+                        "LIVE TRACK RECEIVED:",
+                        track.kind
+                    );
                 }
             );
 
-            room.on(LK.RoomEvent.Disconnected, function () {
-                viewerVideo.srcObject = null;
-            });
+            viewerRoom.on(
+                LK.RoomEvent.TrackUnsubscribed,
+                function (track) {
+                    track.detach();
+                }
+            );
+
+            viewerRoom.on(
+                LK.RoomEvent.Disconnected,
+                function () {
+
+                    viewerVideo.srcObject = null;
+                    viewerVideo.style.display = "none";
+
+                    audioElements.forEach(audio => {
+                        audio.remove();
+                    });
+
+                    audioElements.length = 0;
+                }
+            );
+
+            await viewerRoom.connect(
+                data.serverUrl,
+                data.token
+            );
+
+            console.log("CYBERNAUT LIVE VIEWER CONNECTED");
 
         } catch (error) {
-            console.error("Viewer connection error:", error);
+
+            console.error(
+                "Viewer connection error:",
+                error
+            );
+
+            console.log(
+                "LIVE VIEWER ERROR:",
+                error.message
+            );
         }
     }
 
