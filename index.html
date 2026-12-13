@@ -48,7 +48,7 @@
 
 
 <nav class="cyber-nav">
-<a href="javascript:void(0)" onclick="showSection('dashboard'); closeSidebar()">Dashboard</a>
+<a href="index.html" onclick="closeSidebar()">Dashboard</a>
     <a href="#profile">
         <span class="nav-icon">♙</span>
         <span>My Profile</span>
@@ -239,6 +239,64 @@
 
 </section>
 <!-- END CYBERNAUT FULLSCREEN HERO -->
+
+
+
+
+<!-- CYBERNAUT LIVE STUDIO -->
+<section class="live-studio" id="liveStudio">
+
+    <div class="live-studio-header">
+        <span class="section-tag">[ BROADCAST CENTER ]</span>
+        <h2>CYBERNAUT LIVE STUDIO</h2>
+        <p>Share knowledge. Demonstrate technology. Connect live.</p>
+    </div>
+
+    <div class="live-screen">
+
+        <div class="live-screen-top">
+            <span>SCREEN BROADCAST</span>
+            <span id="broadcastStatus">● OFFLINE</span>
+        </div>
+
+        <div class="screen-preview">
+
+            <video id="screenPreview" autoplay muted playsinline></video>
+
+            <div id="screenPlaceholder">
+                <span>▣</span>
+                <h3>SCREEN PREVIEW</h3>
+                <p>Your shared screen will appear here.</p>
+            </div>
+
+        </div>
+
+        <div class="broadcast-controls">
+            <button id="startScreenShare" type="button">
+                START SCREEN SHARE
+            </button>
+
+            <button id="stopScreenShare" type="button" disabled>
+                STOP SHARING
+            </button>
+        </div>
+
+        <div class="broadcast-info">
+            <span>MODE: SCREEN SHARE</span>
+            <span id="viewerCount">VIEWERS: 0</span>
+        </div>
+
+    </div>
+<div class="join-live-area">
+<a href="live.html" class="join-live-btn">
+    🔴 JOIN CYBERNAUT LIVE
+</a>
+    <p>Enter the live room and connect with the community.</p>
+</div>
+
+</section>
+<!-- END CYBERNAUT LIVE STUDIO -->
+
 
 
 
@@ -750,7 +808,8 @@
     </main>
 
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
 <script src="js/app.js"></script>
 
 
