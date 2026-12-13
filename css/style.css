@@ -4165,3 +4165,166 @@ textarea,
         font-size: 40px;
     }
 }
+
+/* =====================================
+   CYBERNAUT LIVE STUDIO - UPDATED
+===================================== */
+
+.cyber-live-studio {
+    margin-top: 30px;
+    padding: 18px;
+    background: #06110e;
+    border: 1px solid #087653;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(0,255,179,0.07);
+}
+
+.live-studio-header {
+    margin-bottom: 20px;
+}
+
+.live-studio-header h2 {
+    color: #00ffb3;
+    letter-spacing: 1px;
+}
+
+.live-studio-header p {
+    color: #91a99e;
+    font-size: 13px;
+}
+
+.studio-status {
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.studio-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 190px;
+    overflow: hidden;
+    border: 1px solid #087653;
+    border-radius: 12px;
+    background: #020806;
+}
+
+#screenPreview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+}
+
+#screenPlaceholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #00ffb3;
+}
+
+.preview-icon {
+    font-size: 38px;
+}
+
+#screenPlaceholder h3 {
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+#screenPlaceholder p {
+    color: #91a99e;
+    font-size: 12px;
+}
+
+.preview-live-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 9px;
+    background: #d90035;
+    color: white;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.studio-control-group {
+    margin-top: 18px;
+    padding: 14px;
+    background: #091b15;
+    border: 1px solid #174b38;
+    border-radius: 12px;
+}
+
+.studio-control-group h3 {
+    color: #00ffb3;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.studio-control-group button {
+    width: 100%;
+    padding: 13px;
+    margin: 5px 0;
+    border: 1px solid #087653;
+    border-radius: 8px;
+    background: #063b2b;
+    color: #00ffb3;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.studio-control-group button:disabled {
+    opacity: 0.45;
+}
+
+.studio-control-group button:active {
+    transform: scale(0.98);
+}
+
+.studio-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #174b38;
+    color: #00ffb3;
+    font-size: 10px;
+}
+
+.join-live-area {
+    text-align: center;
+    margin: 22px 0;
+    padding: 16px 10px;
+}
+
+.join-live-btn {
+    display: inline-block;
+    padding: 14px 22px;
+    background: #00e69a;
+    color: #00150e;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 9px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(0,255,179,0.25);
+}
+
+.join-live-btn:hover {
+    background: #00ffb3;
+}
+
+.join-live-area p {
+    color: #91a99e;
+    font-size: 12px;
+    margin-top: 10px;
+}
