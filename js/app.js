@@ -292,7 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         } catch (error) {
             console.error("Broadcast error:", error);
-            alert("Broadcast failed. Check your connection and try again.");
+alert("ERROR: " + error.message);
             await stopBroadcast();
         }
     });
