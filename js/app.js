@@ -252,9 +252,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             );
 
-            if (error || !data || !data.token) {
-                throw new Error("Unable to obtain broadcast access.");
-            }
+              if (error || !data || !data.token) {
+    console.error("SUPABASE TOKEN ERROR:", error, data);
+    throw new Error(
+        error?.message || data?.error || "Token was not returned"
+    );
+}
 
             room = new window.LivekitClient.Room();
 
