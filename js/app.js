@@ -295,9 +295,17 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!hostCode) {
             throw new Error("Host access cancelled.");
         }
+                const { data, error } =
+    await client.functions.invoke("livekit-token", {
+        body: {
+            username: "_cybernaut",
+            role: "host",
+            hostCode: hostCode
+        }
+    });
 
-        const { data, error } =
-            await client.functions.invoke("livekit-token", {
+console.log("LIVEKIT RESPONSE:", data);
+console.log("LIVEKIT ERROR:", error);
                 body: {
                     username: "_cybernaut",
                     role: "host",
