@@ -243,59 +243,72 @@
 
 
 
+
 <!-- CYBERNAUT LIVE STUDIO -->
-<section class="live-studio" id="liveStudio">
+<section class="cyber-live-studio" id="cyberLiveStudio">
 
     <div class="live-studio-header">
-        <span class="section-tag">[ BROADCAST CENTER ]</span>
+        <span class="section-tag">[ BROADCAST CONTROL CENTER ]</span>
         <h2>CYBERNAUT LIVE STUDIO</h2>
-        <p>Share knowledge. Demonstrate technology. Connect live.</p>
+        <p>Connect with Cybernauts around the world.</p>
     </div>
 
-    <div class="live-screen">
-
-        <div class="live-screen-top">
-            <span>SCREEN BROADCAST</span>
-            <span id="broadcastStatus">● OFFLINE</span>
-        </div>
-
-        <div class="screen-preview">
-
-            <video id="screenPreview" autoplay muted playsinline></video>
-
-            <div id="screenPlaceholder">
-                <span>▣</span>
-                <h3>SCREEN PREVIEW</h3>
-                <p>Your shared screen will appear here.</p>
-            </div>
-
-        </div>
-
-        <div class="broadcast-controls">
-            <button id="startScreenShare" type="button">
-                START SCREEN SHARE
-            </button>
-
-            <button id="stopScreenShare" type="button" disabled>
-                STOP SHARING
-            </button>
-        </div>
-
-        <div class="broadcast-info">
-            <span>MODE: SCREEN SHARE</span>
-            <span id="viewerCount">VIEWERS: 0</span>
-        </div>
-
+    <div class="studio-status">
+        <span id="broadcastStatus">● OFFLINE</span>
     </div>
-<div class="join-live-area">
-<a href="live.html" class="join-live-btn">
-    🔴 JOIN CYBERNAUT LIVE
-</a>
-    <p>Enter the live room and connect with the community.</p>
-</div>
+
+    <!-- LIVE PREVIEW -->
+    <div class="studio-preview">
+
+        <video
+            id="screenPreview"
+            autoplay
+            muted
+            playsinline>
+        </video>
+
+        <div id="screenPlaceholder">
+            <div class="preview-icon">📡</div>
+            <h3>CYBERNAUT BROADCAST</h3>
+            <p>Your live preview will appear here.</p>
+        </div>
+
+        <span class="preview-live-label">LIVE PREVIEW</span>
+    </div>
+
+    <!-- CAMERA CONTROLS -->
+    <div class="studio-control-group">
+        <h3>📷 CAMERA BROADCAST</h3>
+
+        <button id="startCameraLive" type="button">
+            📹 JOIN CAMERA LIVE
+        </button>
+
+        <button id="stopCameraLive" type="button" disabled>
+            ⏹ END CAMERA LIVE
+        </button>
+    </div>
+
+    <!-- SCREEN SHARE CONTROLS -->
+    <div class="studio-control-group">
+        <h3>🖥️ SCREEN BROADCAST</h3>
+
+        <button id="startScreenShare" type="button">
+            🖥️ START SCREEN SHARE
+        </button>
+
+        <button id="stopScreenShare" type="button" disabled>
+            ⏹ STOP SCREEN SHARE
+        </button>
+    </div>
+
+    <div class="studio-footer">
+        <span>🔴 CYBERNAUT LIVE SYSTEM</span>
+        <span>SECURE BROADCAST CONNECTION</span>
+    </div>
 
 </section>
-<!-- END CYBERNAUT LIVE STUDIO -->
+
 
 
 
