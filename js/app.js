@@ -509,10 +509,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // Usitumie Secret key au service_role key.
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_NjAncjp1HoV7ITjyjnIOIA_zsg0_hSx";
 
-   window.cybernautSupabase = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY
-    );
+   const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+window.cybernautSupabase = client;
 
     const chatForm = document.getElementById("liveChatForm");
     const usernameInput = document.getElementById("chatUsernameInput");
