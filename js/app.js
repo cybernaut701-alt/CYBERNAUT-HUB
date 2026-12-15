@@ -306,12 +306,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 console.log("LIVEKIT RESPONSE:", data);
 console.log("LIVEKIT ERROR:", error);
-                body: {
-                    username: "_cybernaut",
-                    role: "host",
-                    hostCode: hostCode
-                }
-            });
+                
 
         if (error || !data || !data.token) {
             throw new Error(
