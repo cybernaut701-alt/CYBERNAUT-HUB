@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBERNAUT CHRISTMAS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #02020a;
+    color: white;
+    font-family: 'Orbitron', monospace;
+    overflow-x: hidden;
+}
+
+.page {
+    position: relative;
+    min-height: 100vh;
+    max-width: 520px;
+    margin: auto;
+    padding: 30px 18px;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(#fff 1px, transparent 1.5px),
+        radial-gradient(#8278a9 1px, transparent 1.5px),
+        #02020a;
+    background-size: 45px 55px, 85px 95px, auto;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+}
+
+.brand {
+    color: #37c8ed;
+    font-size: clamp(27px, 8vw, 42px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px #168bb8, 0 0 25px #168bb8;
+    animation: brandMove 3s ease-in-out infinite;
+    overflow-wrap: anywhere;
+}
+
+@keyframes brandMove {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.wishing {
+    margin-top: 13px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg,#ff37bd,#a16bff,#37c8ed);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: colorMove 3s linear infinite;
+}
+
+@keyframes colorMove {
+    to { filter: hue-rotate(360deg); }
+}
+
+.countdown {
+    margin: 24px 0;
+    color: #f7d7a0;
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+.countdown span {
+    color: #35e7db;
+    font-weight: bold;
+}
+
+.christmas-title {
+    margin: 18px 0;
+    font-size: clamp(38px, 11vw, 60px);
+    line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(
+        #fff6a5,#ff9c24,#e52b19,#f8d35d
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 8px #b56a18);
+    animation: titleMove 2.5s ease-in-out infinite;
+}
+
+@keyframes titleMove {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+.snowman {
+    font-family: sans-serif;
+    font-size: 105px;
+    margin-top: 18px;
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px #e8c45a);
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.tree {
+    font-family: sans-serif;
+    font-size: 65px;
+    animation: treeMove 3s ease-in-out infinite;
+}
+
+@keyframes treeMove {
+    0%,100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+.share-btn {
+    width: 100%;
+    max-width: 340px;
+    border: 1px solid #00ff8c;
+    border-radius: 40px;
+    padding: 15px;
+    margin: 22px auto 0;
+    background: linear-gradient(90deg,#003d27,#00a82d);
+    color: white;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 18px #00b82d66;
+    animation: buttonGlow 2s infinite alternate;
+}
+
+@keyframes buttonGlow {
+    from { box-shadow: 0 0 5px #00b82d; }
+    to { box-shadow: 0 0 25px #00ff55; }
+}
+
+.footer {
+    margin-top: 23px;
+    color: #aaa;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* FALLING DECORATIONS */
+
+.falling {
+    position: fixed;
+    top: -60px;
+    z-index: 3;
+    pointer-events: none;
+    animation: fallingDown linear infinite;
+    filter: drop-shadow(0 0 5px #ffffff66);
+}
+
+@keyframes fallingDown {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+        transform: translateY(115vh) rotate(540deg);
+        opacity: 0;
+    }
+}
+
+/* STARS */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: radial-gradient(#fff 1px,transparent 1px);
+    background-size: 65px 65px;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: .2; }
+    to { opacity: .9; }
+}
+
+/* CURTAIN */
+
+.curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #08020a;
+    overflow: hidden;
+    transition: opacity 1s, visibility 1s;
+}
+
+.panel {
+    position: absolute;
+    top: 0;
+    width: 52%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        90deg,#520014,#85001d 18px,#39000d 35px,#720018 55px
+    );
+    box-shadow: inset 0 0 30px #160008;
+    transition: transform 1.8s cubic-bezier(.7,0,.2,1);
+}
+
+.panel.left {
+    left: 0;
+    border-right: 3px solid #d8aa48;
+}
+
+.panel.right {
+    right: 0;
+    border-left: 3px solid #d8aa48;
+}
+
+.curtain.open .panel.left {
+    transform: translateX(-105%);
+}
+
+.curtain.open .panel.right {
+    transform: translateX(105%);
+}
+
+.curtain-center {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 350px;
+    padding: 30px 15px;
+    border: 1px solid #e3bd62;
+    border-radius: 18px;
+    background: #180610;
+    text-align: center;
+    transition: opacity .5s;
+}
+
+.curtain.open .curtain-center {
+    opacity: 0;
+}
+
+.gift {
+    font-family: sans-serif;
+    font-size: 75px;
+    animation: giftMove 1.5s infinite alternate;
+}
+
+@keyframes giftMove {
+    to { transform: scale(1.13) rotate(5deg); }
+}
+
+.curtain-center h2 {
+    margin: 15px 0;
+    color: #ffdc83;
+    font-size: 17px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+}
+
+.curtain-center p {
+    color: #eee;
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: .5px;
+}
+
+.open-btn {
+    margin-top: 22px;
+    padding: 14px 22px;
+    border: 1px solid #f5d37a;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#c18b24,#ffe69a);
+    color: #260d00;
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.curtain.open {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="page">
+    <div class="content">
+
+        <div class="brand" id="senderName">CYBERNAUT</div>
+
+        <div class="wishing">WISHING YOU</div>
+
+        <div class="countdown" id="countdown">
+            LOADING COUNTDOWN...
+        </div>
+
+        <div class="christmas-title">
+            MERRY<br>CHRISTMAS
+        </div>
+
+        <div class="snowman">⛄</div>
+        <div class="tree">🎄🎁</div>
+
+        <button class="share-btn" onclick="shareChristmas()">
+            SHARE WITH FRIENDS
+        </button>
+
+        <div class="footer">
+            POWERED BY CYBERNAUT HUB
+        </div>
+
+    </div>
+</main>
+
+<div class="curtain" id="curtain">
+
+    <div class="panel left"></div>
+    <div class="panel right"></div>
+
+    <div class="curtain-center">
+        <div class="gift">🎁</div>
+        <h2>A SPECIAL CHRISTMAS WISH</h2>
+        <p>
+            SOMEONE HAS PREPARED A SPECIAL
+            CHRISTMAS GREETING FOR YOU.
+            <br><br>
+            TOUCH BELOW TO REVEAL YOUR SURPRISE!
+        </p>
+        <button class="open-btn" onclick="openCurtain()">
+            TAP TO OPEN
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+// PERSONALIZED NAME
+
+const params = new URLSearchParams(location.search);
+const sender = params.get("from");
+
+if (sender) {
+    const cleanName = sender.replace(/[<>]/g, "").trim().slice(0,35);
+    if (cleanName) {
+        document.getElementById("senderName").textContent =
+            cleanName.toUpperCase();
+    }
+}
+
+// OPEN CURTAIN
+
+function openCurtain() {
+    document.getElementById("curtain").classList.add("open");
+}
+
+// COUNTDOWN
+
+function updateCountdown() {
+    const now = new Date();
+    let year = now.getFullYear();
+    let target = new Date(year,11,25,0,0,0);
+
+    if (now >= target) {
+        year++;
+        target = new Date(year,11,25,0,0,0);
+    }
+
+    const diff = target - now;
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor(diff % 86400000 / 3600000);
+    const minutes = Math.floor(diff % 3600000 / 60000);
+    const seconds = Math.floor(diff % 60000 / 1000);
+
+    document.getElementById("countdown").innerHTML =
+        `<span>${days} DAYS</span> · ` +
+        `<span>${hours} HRS</span> · ` +
+        `<span>${minutes} MIN</span> · ` +
+        `<span>${seconds} SEC</span><br>BEFORE CHRISTMAS`;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// SHARE LINK
+
+async function shareChristmas() {
+    let name = prompt("ENTER YOUR NAME:");
+
+    if (!name || !name.trim()) return;
+
+    name = name.trim().slice(0,35);
+
+    const link = new URL(location.href);
+    link.search = "";
+    link.searchParams.set("from",name);
+
+    const message =
+        name.toUpperCase() +
+        " IS WISHING YOU A MERRY CHRISTMAS! 🎄🎁 " +
+        link.href;
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "MERRY CHRISTMAS",
+                text: message,
+                url: link.href
+            });
+        } catch(error) {}
+    } else {
+        window.open(
+            "https://wa.me/?text=" + encodeURIComponent(message),
+            "_blank"
+        );
+    }
+}
+
+// FALLING DECORATIONS
+
+const decorations = [
+    "🌸","❄️","⭐","🎄","🎁","✨","🌺","🔔","🎀","🌼"
+];
+
+function createFallingDecoration() {
+    const item = document.createElement("div");
+    item.className = "falling";
+    item.textContent =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (14 + Math.random() * 18) + "px";
+    item.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(),13000);
+}
+
+setInterval(createFallingDecoration,350);
+
+for (let i=0; i<20; i++) {
+    setTimeout(createFallingDecoration,i*180);
+}
+
+</script>
+
+</body>
+</html>
+
