@@ -416,37 +416,44 @@ setInterval(updateCountdown,1000);
 
 // SHARE LINK
 
+
 async function shareChristmas() {
     let name = prompt("ENTER YOUR NAME:");
 
     if (!name || !name.trim()) return;
 
-    name = name.trim().slice(0,35);
+    name = name.trim().slice(0, 35);
 
-    const link = new URL(location.href);
-    link.search = "";
-    link.searchParams.set("from",name);
+    const link = new URL(
+        "https://cybernaut701-alt.github.io/CYBERNAUT-HUB/christmas.html"
+    );
+
+    link.searchParams.set("from", name);
 
     const message =
         name.toUpperCase() +
-        " IS WISHING YOU A MERRY CHRISTMAS! 🎄🎁 " +
-        link.href;
+        " IS WISHING YOU A MERRY CHRISTMAS! 🎄🎁";
+
+    const shareData = {
+        title: "CYBERNAUT CHRISTMAS",
+        text: message,
+        url: link.href
+    };
 
     if (navigator.share) {
         try {
-            await navigator.share({
-                title: "MERRY CHRISTMAS",
-                text: message,
-                url: link.href
-            });
-        } catch(error) {}
-    } else {
-        window.open(
-            "https://wa.me/?text=" + encodeURIComponent(message),
-            "_blank"
-        );
+            await navigator.share(shareData);
+            return;
+        } catch (error) {
+            if (error.name === "AbortError") return;
+        }
     }
+
+    window.location.href =
+        "https://wa.me/?text=" +
+        encodeURIComponent(message + " " + link.href);
 }
+
 
 // FALLING DECORATIONS
 
