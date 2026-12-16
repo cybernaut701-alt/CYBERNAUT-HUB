@@ -17,35 +17,54 @@ body {
     background: #000;
     color: white;
     font-family: Arial, sans-serif;
+    overflow: hidden;
 }
 
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* TOP HEADER */
 .topbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 55px;
-    padding: 0 15px;
+    height: 72px;
+    padding: 0 23px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(0,0,0,.85);
     z-index: 20;
-    border-bottom: 1px solid #123c2c;
+    background: linear-gradient(#0008, transparent);
 }
 
-.topbar h2 {
-    color: #00ff99;
-    font-size: 17px;
-    letter-spacing: 2px;
+.top-left {
+    font-size: 32px;
+    font-weight: 300;
 }
 
-.topbar a {
+.top-tabs {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.top-tabs span {
+    color: #ffffff9c;
+}
+
+.top-tabs .active {
     color: white;
-    text-decoration: none;
-    font-size: 25px;
 }
 
+.top-settings {
+    font-size: 27px;
+}
+
+/* FEED */
 .feed {
     height: 100dvh;
     overflow-y: auto;
@@ -63,7 +82,7 @@ body {
     position: relative;
     overflow: hidden;
     scroll-snap-align: start;
-    background: #101810;
+    background: #111;
 }
 
 .media {
@@ -77,38 +96,16 @@ body {
     position: absolute;
     inset: 0;
     background: linear-gradient(
-        transparent 45%,
-        rgba(0,0,0,.8)
+        to bottom,
+        rgba(0,0,0,.15),
+        transparent 40%,
+        transparent 60%,
+        rgba(0,0,0,.55)
     );
     pointer-events: none;
 }
 
-.reel-info {
-    position: absolute;
-    left: 15px;
-    bottom: 75px;
-    right: 85px;
-    z-index: 3;
-}
-
-.creator {
-    color: #00ff99;
-    font-size: 15px;
-    font-weight: bold;
-    margin-bottom: 9px;
-}
-
-.caption {
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.music {
-    margin-top: 9px;
-    font-size: 12px;
-    color: #ddd;
-}
-
+/* RIGHT ACTIONS */
 .actions {
     position: absolute;
     right: 12px;
@@ -117,91 +114,187 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 19px;
+    gap: 18px;
 }
 
 .action-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
 }
 
 .action {
+    width: 45px;
+    height: 43px;
     border: none;
     background: transparent;
     color: white;
-    font-size: 27px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     cursor: pointer;
+    filter: drop-shadow(0 2px 3px #000);
 }
 
-.action small {
-    font-size: 10px;
+.action svg {
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.liked {
-    color: #ff3158;
+.action-item small {
+    font-size: 11px;
+    font-weight: bold;
+    text-shadow: 0 1px 3px #000;
 }
 
-.profile {
-    position: relative;
-    width: 48px;
-    height: 48px;
+.like svg {
+    width: 39px;
+    height: 39px;
+}
+
+.like.liked svg {
+    fill: #ff3040;
+    stroke: #ff3040;
+    animation: heartPop .25s ease;
+}
+
+@keyframes heartPop {
+    50% { transform: scale(1.35); }
+}
+
+.action.active svg {
+    fill: white;
+    stroke: white;
+}
+
+/* PROFILE */
+.creator-info {
+    position: absolute;
+    left: 16px;
+    right: 82px;
+    bottom: 91px;
+    z-index: 5;
+}
+
+.creator-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 13px;
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
     border: 2px solid #00ff99;
     border-radius: 50%;
-    background: #10271d;
+    background: #102c20;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #00ff99;
     font-size: 19px;
     font-weight: bold;
 }
 
-.follow-btn {
-    position: absolute;
-    bottom: -10px;
-    left: 13px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: none;
-    background: #00ff99;
-    color: black;
-    font-size: 17px;
+.username {
+    font-size: 14px;
     font-weight: bold;
-    cursor: pointer;
+}
+
+.follow-btn {
+    padding: 7px 15px;
+    border: 1.5px solid white;
+    border-radius: 7px;
+    background: transparent;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
 }
 
 .follow-btn.following {
     background: #222;
-    color: white;
-    border: 1px solid #00ff99;
-    font-size: 12px;
+    border-color: #00ff99;
+    color: #00ff99;
 }
 
+.caption {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.music {
+    font-size: 12px;
+    color: white;
+}
+
+/* AUDIO ICON */
+.music-disc {
+    position: absolute;
+    right: 17px;
+    bottom: 77px;
+    width: 38px;
+    height: 38px;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #222;
+    z-index: 6;
+    font-size: 19px;
+}
+
+/* BOTTOM NAV */
 .bottom-nav {
     position: fixed;
     bottom: 0;
+    left: 0;
     width: 100%;
-    height: 48px;
+    height: 57px;
+    background: #050505;
+    border-top: 1px solid #ffffff22;
     display: flex;
     justify-content: space-around;
     align-items: center;
-    background: rgba(0,0,0,.92);
-    border-top: 1px solid #173c2d;
-    z-index: 15;
+    z-index: 20;
 }
 
 .bottom-nav a {
     color: white;
     text-decoration: none;
-    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
 }
 
-.bottom-nav a.active {
+.bottom-nav .active {
     color: #00ff99;
 }
 
+.bottom-avatar {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    border: 2px solid #00ff99;
+    background: #102c20;
+    color: #00ff99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* PLAY INDICATOR */
 .play-hint {
     position: absolute;
     top: 50%;
@@ -211,36 +304,67 @@ body {
     display: none;
     z-index: 4;
     pointer-events: none;
+    text-shadow: 0 2px 8px black;
 }
 
+/* SMALL SCREEN */
+@media(max-width:380px) {
+    .top-tabs {
+        gap: 14px;
+        font-size: 18px;
+    }
+
+    .actions {
+        right: 8px;
+        gap: 14px;
+    }
+
+    .creator-info {
+        left: 12px;
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header class="topbar">
-    <a href="index.html">‹</a>
-    <h2>CYBERNAUT REELS</h2>
-    <span>⚡</span>
+
+    <a href="index.html"
+       class="top-left"
+       style="color:white;text-decoration:none">+</a>
+
+    <div class="top-tabs">
+        <span class="active">Reels</span>
+        <span>Friends</span>
+    </div>
+
+    <div class="top-settings">☷</div>
+
 </header>
+
 
 <main class="feed">
 
-  <!-- REEL 1: VIDEO -->
+<!-- REEL 1 VIDEO -->
 <section class="reel">
 
-    <video class="media" loop muted playsinline controls>
-
-<source src="a.mp4" type="video/mp4">
-        Your browser does not support video playback.
-
+    <video class="media" loop playsinline>
+        <source src="a.mp4" type="video/mp4">
     </video>
 
     <div class="shade"></div>
     <div class="play-hint">▶</div>
 
-    <div class="reel-info">
-        <div class="creator">@_cybernaut</div>
+    <div class="creator-info">
+
+        <div class="creator-row">
+            <div class="avatar">C</div>
+            <span class="username">@_cybernaut</span>
+
+            <button class="follow-btn">Follow</button>
+        </div>
 
         <p class="caption">
             Welcome to CYBERNAUT REELS ⚡
@@ -248,30 +372,163 @@ body {
         </p>
 
         <div class="music">♫ Original content</div>
+
     </div>
 
     <div class="actions">
 
         <div class="action-item">
-            <div class="profile">
-                C
-                <button class="follow-btn">+</button>
-            </div>
-        </div>
-
-        <div class="action-item">
-            <button class="action like">♡</button>
+            <button class="action like">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                </svg>
+            </button>
             <small>0</small>
         </div>
 
         <div class="action-item">
-            <button class="action comment">💬</button>
-            <small>Comment</small>
+            <button class="action comment">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/>
+                </svg>
+            </button>
+            <small>0</small>
         </div>
 
         <div class="action-item">
-            <button class="action share">↗</button>
+            <button class="action repost">
+                <svg viewBox="0 0 24 24">
+                    <path d="m17 2 4 4-4 4"/>
+                    <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
+                    <path d="m7 22-4-4 4-4"/>
+                    <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
+                </svg>
+            </button>
+            <small>0</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action share">
+                <svg viewBox="0 0 24 24">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                </svg>
+            </button>
             <small>Share</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action save">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3h12v18l-6-4-6 4Z"/>
+                </svg>
+            </button>
+            <small>Save</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action more">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="5" cy="12" r="1"/>
+                    <circle cx="12" cy="12" r="1"/>
+                    <circle cx="19" cy="12" r="1"/>
+                </svg>
+            </button>
+            <small>More</small>
+        </div>
+
+    </div>
+
+    <button class="music-disc sound-btn">♫</button>
+
+</section>
+
+
+<!-- REEL 2 IMAGE -->
+<section class="reel">
+
+    <img class="media"
+    src="assets/reels/entertainment/image1.jpg"
+    alt="Cybernaut post">
+
+    <div class="shade"></div>
+
+    <div class="creator-info">
+
+        <div class="creator-row">
+            <div class="avatar">C</div>
+            <span class="username">@_cybernaut</span>
+            <button class="follow-btn">Follow</button>
+        </div>
+
+        <p class="caption">
+            Digital creativity. Endless possibilities. 🖥️
+        </p>
+
+        <div class="music">✦ CYBERNAUT POSTS</div>
+
+    </div>
+
+    <div class="actions">
+
+        <div class="action-item">
+            <button class="action like">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                </svg>
+            </button>
+            <small>0</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action comment">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/>
+                </svg>
+            </button>
+            <small>0</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action repost">
+                <svg viewBox="0 0 24 24">
+                    <path d="m17 2 4 4-4 4"/>
+                    <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
+                    <path d="m7 22-4-4 4-4"/>
+                    <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
+                </svg>
+            </button>
+            <small>0</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action share">
+                <svg viewBox="0 0 24 24">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                </svg>
+            </button>
+            <small>Share</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action save">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3h12v18l-6-4-6 4Z"/>
+                </svg>
+            </button>
+            <small>Save</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action more">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="5" cy="12" r="1"/>
+                    <circle cx="12" cy="12" r="1"/>
+                    <circle cx="19" cy="12" r="1"/>
+                </svg>
+            </button>
+            <small>More</small>
         </div>
 
     </div>
@@ -279,152 +536,209 @@ body {
 </section>
 
 
-    <!-- REEL 2: IMAGE -->
-    <section class="reel">
+<!-- REEL 3 VIDEO -->
+<section class="reel">
 
-        <img class="media"
-        src="assets/reels/entertainment/image1.jpg"
-        alt="Cybernaut post">
+    <video class="media"
+    src="assets/reels/entertainment/video2.mp4"
+    loop playsinline></video>
 
-        <div class="shade"></div>
+    <div class="shade"></div>
+    <div class="play-hint">▶</div>
 
-        <div class="reel-info">
-            <div class="creator">@_cybernaut</div>
-            <p class="caption">
-                Digital creativity. Endless possibilities. 🖥️
-            </p>
-            <div class="music">✦ CYBERNAUT POSTS</div>
+    <div class="creator-info">
+
+        <div class="creator-row">
+            <div class="avatar">C</div>
+            <span class="username">@_cybernaut</span>
+            <button class="follow-btn">Follow</button>
         </div>
 
-        <div class="actions">
+        <p class="caption">
+            Explore technology. Think beyond limits. 🚀
+        </p>
 
-            <div class="action-item">
-                <div class="profile">
-                    C
-                    <button class="follow-btn">+</button>
-                </div>
-            </div>
+    </div>
 
-            <div class="action-item">
-                <button class="action like">♡</button>
-                <small>0</small>
-            </div>
+    <div class="actions">
 
-            <div class="action-item">
-                <button class="action comment">💬</button>
-                <small>Comment</small>
-            </div>
-
-            <div class="action-item">
-                <button class="action share">↗</button>
-                <small>Share</small>
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- REEL 3: VIDEO -->
-    <section class="reel">
-
-        <video class="media"
-        src="assets/reels/entertainment/video2.mp4"
-        loop muted playsinline></video>
-
-        <div class="shade"></div>
-        <div class="play-hint">▶</div>
-
-        <div class="reel-info">
-            <div class="creator">@_cybernaut</div>
-            <p class="caption">
-                Explore technology. Think beyond limits. 🚀
-            </p>
+        <div class="action-item">
+            <button class="action like">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                </svg>
+            </button>
+            <small>0</small>
         </div>
 
-        <div class="actions">
-
-            <div class="action-item">
-                <div class="profile">
-                    C
-                    <button class="follow-btn">+</button>
-                </div>
-            </div>
-
-            <div class="action-item">
-                <button class="action like">♡</button>
-                <small>0</small>
-            </div>
-
-            <div class="action-item">
-                <button class="action comment">💬</button>
-                <small>Comment</small>
-            </div>
-
-            <div class="action-item">
-                <button class="action share">↗</button>
-                <small>Share</small>
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- REEL 4: IMAGE -->
-    <section class="reel">
-
-        <img class="media"
-        src="assets/reels/entertainment/image2.jpg"
-        alt="Cybernaut image">
-
-        <div class="shade"></div>
-
-        <div class="reel-info">
-            <div class="creator">@_cybernaut</div>
-            <p class="caption">
-                Welcome to the future. 🌐
-            </p>
+        <div class="action-item">
+            <button class="action comment">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/>
+                </svg>
+            </button>
+            <small>0</small>
         </div>
 
-        <div class="actions">
-
-            <div class="action-item">
-                <div class="profile">
-                    C
-                    <button class="follow-btn">+</button>
-                </div>
-            </div>
-
-            <div class="action-item">
-                <button class="action like">♡</button>
-                <small>0</small>
-            </div>
-
-            <div class="action-item">
-                <button class="action comment">💬</button>
-                <small>Comment</small>
-            </div>
-
-            <div class="action-item">
-                <button class="action share">↗</button>
-                <small>Share</small>
-            </div>
-
+        <div class="action-item">
+            <button class="action repost">
+                <svg viewBox="0 0 24 24">
+                    <path d="m17 2 4 4-4 4"/>
+                    <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
+                    <path d="m7 22-4-4 4-4"/>
+                    <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
+                </svg>
+            </button>
+            <small>0</small>
         </div>
-    </section>
+
+        <div class="action-item">
+            <button class="action share">
+                <svg viewBox="0 0 24 24">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                </svg>
+            </button>
+            <small>Share</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action save">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3h12v18l-6-4-6 4Z"/>
+                </svg>
+            </button>
+            <small>Save</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action more">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="5" cy="12" r="1"/>
+                    <circle cx="12" cy="12" r="1"/>
+                    <circle cx="19" cy="12" r="1"/>
+                </svg>
+            </button>
+            <small>More</small>
+        </div>
+
+    </div>
+
+    <button class="music-disc sound-btn">♫</button>
+
+</section>
+
+
+<!-- REEL 4 IMAGE -->
+<section class="reel">
+
+    <img class="media"
+    src="assets/reels/entertainment/image2.jpg"
+    alt="Cybernaut image">
+
+    <div class="shade"></div>
+
+    <div class="creator-info">
+
+        <div class="creator-row">
+            <div class="avatar">C</div>
+            <span class="username">@_cybernaut</span>
+            <button class="follow-btn">Follow</button>
+        </div>
+
+        <p class="caption">
+            Welcome to the future. 🌐
+        </p>
+
+    </div>
+
+    <div class="actions">
+
+        <div class="action-item">
+            <button class="action like">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                </svg>
+            </button>
+            <small>0</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action comment">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/>
+                </svg>
+            </button>
+            <small>0</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action repost">
+                <svg viewBox="0 0 24 24">
+                    <path d="m17 2 4 4-4 4"/>
+                    <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
+                    <path d="m7 22-4-4 4-4"/>
+                    <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
+                </svg>
+            </button>
+            <small>0</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action share">
+                <svg viewBox="0 0 24 24">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                </svg>
+            </button>
+            <small>Share</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action save">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3h12v18l-6-4-6 4Z"/>
+                </svg>
+            </button>
+            <small>Save</small>
+        </div>
+
+        <div class="action-item">
+            <button class="action more">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="5" cy="12" r="1"/>
+                    <circle cx="12" cy="12" r="1"/>
+                    <circle cx="19" cy="12" r="1"/>
+                </svg>
+            </button>
+            <small>More</small>
+        </div>
+
+    </div>
+
+</section>
 
 </main>
 
+
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
-    <a href="index.html">⌂ Home</a>
-    <a href="reels.html" class="active">▶ Reels</a>
-    <a href="#" id="profileLink">♙ Profile</a>
+
+    <a href="index.html">⌂</a>
+    <a href="reels.html" class="active">▶</a>
+    <a href="#" class="share-page">➤</a>
+    <a href="#" class="search-page">⌕</a>
+    <a href="#" class="profile-page">
+        <span class="bottom-avatar">C</span>
+    </a>
+
 </nav>
 
 
 <script>
 
-// VIDEO AUTO PLAY
-const allReels = document.querySelectorAll(".reel");
+/* VIDEO AUTO PLAY */
+const reels = document.querySelectorAll(".reel");
 
 function pauseAll() {
     document.querySelectorAll("video").forEach(video => {
@@ -434,100 +748,85 @@ function pauseAll() {
 
 const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-
         const video = entry.target.querySelector("video");
 
         if (entry.isIntersecting) {
             pauseAll();
 
             if (video) {
+                video.muted = true;
                 video.play().catch(() => {});
             }
         }
     });
 }, { threshold: 0.65 });
 
-allReels.forEach(reel => observer.observe(reel));
+reels.forEach(reel => observer.observe(reel));
 
 
-// PLAY AND PAUSE
-allReels.forEach(reel => {
+/* VIDEO PLAY / PAUSE */
+document.querySelectorAll("video").forEach(video => {
+    video.addEventListener("click", () => {
+        if (video.paused) {
+            video.play().catch(() => {});
+        } else {
+            video.pause();
+        }
+    });
+});
 
-    const video = reel.querySelector("video");
-    const hint = reel.querySelector(".play-hint");
 
-    reel.addEventListener("click", event => {
+/* SOUND */
+document.querySelectorAll(".sound-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        const video = button.closest(".reel").querySelector("video");
 
-        if (event.target.closest("button")) return;
-        if (!video) return;
+        video.muted = !video.muted;
+        button.textContent = video.muted ? "♫" : "🔊";
 
         if (video.paused) {
             video.play().catch(() => {});
-            hint.style.display = "none";
-        } else {
-            video.pause();
-            hint.style.display = "block";
         }
     });
-
 });
 
 
-// LIKE
+/* LIKE */
 document.querySelectorAll(".like").forEach(button => {
-
     button.addEventListener("click", () => {
-
         const liked = button.classList.toggle("liked");
-
-        button.textContent = liked ? "♥" : "♡";
-
-        button.nextElementSibling.textContent =
-            liked ? "1" : "0";
-
+        button.nextElementSibling.textContent = liked ? "1" : "0";
     });
-
 });
 
 
-// FOLLOW
+/* FOLLOW */
 document.querySelectorAll(".follow-btn").forEach(button => {
-
     button.addEventListener("click", () => {
-
-        const following =
-            button.classList.toggle("following");
-
-        button.textContent = following ? "✓" : "+";
-
+        const following = button.classList.toggle("following");
+        button.textContent = following ? "Following" : "Follow";
     });
-
 });
 
 
-// COMMENTS
+/* COMMENTS */
 document.querySelectorAll(".comment").forEach(button => {
-
     button.addEventListener("click", () => {
+        const comment = prompt("Write your comment:");
 
-        const message = prompt("Write your comment:");
-
-        if (message && message.trim()) {
+        if (comment && comment.trim()) {
             alert("Comment received locally!");
         }
-
     });
-
 });
 
 
-// SHARE
-document.querySelectorAll(".share").forEach(button => {
-
-    button.addEventListener("click", async () => {
+/* SHARE */
+document.querySelectorAll(".share, .share-page").forEach(button => {
+    button.addEventListener("click", async event => {
+        event.preventDefault();
 
         if (navigator.share) {
-
             try {
                 await navigator.share({
                     title: "CYBERNAUT REELS",
@@ -535,18 +834,44 @@ document.querySelectorAll(".share").forEach(button => {
                     url: location.href
                 });
             } catch(error) {}
-
         } else {
-
-            alert("CYBERNAUT REELS: " + location.href);
-
+            alert(location.href);
         }
-
     });
-
 });
 
-</script>
 
-</body>
-</html>
+/* REPOST */
+document.querySelectorAll(".repost").forEach(button => {
+    button.addEventListener("click", () => {
+        alert("Repost feature will be connected later!");
+    });
+});
+
+
+/* SAVE */
+document.querySelectorAll(".save").forEach(button => {
+    button.addEventListener("click", () => {
+        const active = button.classList.toggle("active");
+        alert(active ? "Saved locally!" : "Removed from saved!");
+    });
+});
+
+
+/* MORE */
+document.querySelectorAll(".more").forEach(button => {
+    button.addEventListener("click", () => {
+        alert("CYBERNAUT REELS options");
+    });
+});
+
+
+/* PROFILE */
+document.querySelector(".profile-page").addEventListener("click", event => {
+    event.preventDefault();
+    alert("CYBERNAUT profile page coming soon!");
+});
+
+document.querySelector(".search-page").addEventListener("click", event => {
+    event.preventDefault();
+   
