@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
 <title>CYBERNAUT REELS</title>
 
 <style>
@@ -66,6 +67,7 @@ button, a {
 
 /* FEED */
 .feed {
+    height: 100vh;
     height: 100dvh;
     overflow-y: auto;
     scroll-snap-type: y mandatory;
@@ -77,6 +79,7 @@ button, a {
 }
 
 .reel {
+    height: 100vh;
     height: 100dvh;
     width: 100%;
     position: relative;
@@ -92,6 +95,11 @@ button, a {
     display: block;
 }
 
+video.media {
+    background: #000;
+}
+
+/* SHADE */
 .shade {
     position: absolute;
     inset: 0;
@@ -250,6 +258,7 @@ button, a {
     background: #222;
     z-index: 6;
     font-size: 19px;
+    cursor: pointer;
 }
 
 /* BOTTOM NAV */
@@ -307,6 +316,24 @@ button, a {
     text-shadow: 0 2px 8px black;
 }
 
+.reel.paused .play-hint {
+    display: block;
+}
+
+/* VIDEO ERROR */
+.video-error {
+    display: none;
+    position: absolute;
+    top: 42%;
+    left: 10%;
+    right: 10%;
+    text-align: center;
+    color: white;
+    font-size: 13px;
+    z-index: 4;
+    text-shadow: 0 2px 5px black;
+}
+
 /* SMALL SCREEN */
 @media(max-width:380px) {
     .top-tabs {
@@ -345,24 +372,27 @@ button, a {
 </header>
 
 
-<main class="feed">
+<main class="feed" id="feed">
 
 <!-- REEL 1 VIDEO -->
 <section class="reel">
 
-    <video class="media" loop playsinline>
-        <source src="a.mp4" type="video/mp4">
-    </video>
+    <video class="media"
+           src="assets/reels/entertainment/a.mp4"
+           loop
+           muted
+           playsinline
+           webkit-playsinline
+           preload="auto"></video>
 
     <div class="shade"></div>
     <div class="play-hint">▶</div>
+    <div class="video-error">Video haikuweza kufunguka. Angalia video file na path yake.</div>
 
     <div class="creator-info">
-
         <div class="creator-row">
             <div class="avatar">C</div>
             <span class="username">@_cybernaut</span>
-
             <button class="follow-btn">Follow</button>
         </div>
 
@@ -372,7 +402,6 @@ button, a {
         </p>
 
         <div class="music">♫ Original content</div>
-
     </div>
 
     <div class="actions">
@@ -439,7 +468,7 @@ button, a {
 
     </div>
 
-    <button class="music-disc sound-btn">♫</button>
+    <button class="music-disc sound-btn" type="button">♫</button>
 
 </section>
 
@@ -448,13 +477,12 @@ button, a {
 <section class="reel">
 
     <img class="media"
-    src="assets/reels/entertainment/image1.jpg"
-    alt="Cybernaut post">
+         src="assets/reels/entertainment/image1.jpg"
+         alt="Cybernaut post">
 
     <div class="shade"></div>
 
     <div class="creator-info">
-
         <div class="creator-row">
             <div class="avatar">C</div>
             <span class="username">@_cybernaut</span>
@@ -466,7 +494,6 @@ button, a {
         </p>
 
         <div class="music">✦ CYBERNAUT POSTS</div>
-
     </div>
 
     <div class="actions">
@@ -540,14 +567,18 @@ button, a {
 <section class="reel">
 
     <video class="media"
-    src="assets/reels/entertainment/video2.mp4"
-    loop playsinline></video>
+           src="assets/reels/entertainment/video2.mp4"
+           loop
+           muted
+           playsinline
+           webkit-playsinline
+           preload="auto"></video>
 
     <div class="shade"></div>
     <div class="play-hint">▶</div>
+    <div class="video-error">Video haikuweza kufunguka. Angalia video file na path yake.</div>
 
     <div class="creator-info">
-
         <div class="creator-row">
             <div class="avatar">C</div>
             <span class="username">@_cybernaut</span>
@@ -557,7 +588,6 @@ button, a {
         <p class="caption">
             Explore technology. Think beyond limits. 🚀
         </p>
-
     </div>
 
     <div class="actions">
@@ -565,7 +595,7 @@ button, a {
         <div class="action-item">
             <button class="action like">
                 <svg viewBox="0 0 24 24">
-                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1.1 1.1-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
                 </svg>
             </button>
             <small>0</small>
@@ -624,7 +654,7 @@ button, a {
 
     </div>
 
-    <button class="music-disc sound-btn">♫</button>
+    <button class="music-disc sound-btn" type="button">♫</button>
 
 </section>
 
@@ -633,13 +663,12 @@ button, a {
 <section class="reel">
 
     <img class="media"
-    src="assets/reels/entertainment/image2.jpg"
-    alt="Cybernaut image">
+         src="assets/reels/entertainment/image2.jpg"
+         alt="Cybernaut image">
 
     <div class="shade"></div>
 
     <div class="creator-info">
-
         <div class="creator-row">
             <div class="avatar">C</div>
             <span class="username">@_cybernaut</span>
@@ -649,7 +678,6 @@ button, a {
         <p class="caption">
             Welcome to the future. 🌐
         </p>
-
     </div>
 
     <div class="actions">
@@ -736,142 +764,114 @@ button, a {
 
 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 
-/* VIDEO AUTO PLAY */
-const reels = document.querySelectorAll(".reel");
+    const allVideos = document.querySelectorAll("video");
+    const reels = document.querySelectorAll(".reel");
 
-function pauseAll() {
-    document.querySelectorAll("video").forEach(video => {
-        video.pause();
-    });
-}
-
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        const video = entry.target.querySelector("video");
-
-        if (entry.isIntersecting) {
-            pauseAll();
-
-            if (video) {
-                video.muted = true;
-                video.play().catch(() => {});
-            }
-        }
-    });
-}, { threshold: 0.65 });
-
-reels.forEach(reel => observer.observe(reel));
-
-
-/* VIDEO PLAY / PAUSE */
-document.querySelectorAll("video").forEach(video => {
-    video.addEventListener("click", () => {
-        if (video.paused) {
-            video.play().catch(() => {});
-        } else {
+    // PAUSE ALL VIDEOS
+    function pauseAllVideos() {
+        allVideos.forEach(video => {
             video.pause();
+        });
+
+        reels.forEach(reel => {
+            reel.classList.add("paused");
+        });
+    }
+
+    // PLAY VIDEO
+    async function playReel(reel) {
+        const video = reel.querySelector("video");
+
+        pauseAllVideos();
+
+        if (!video) return;
+
+        video.muted = true;
+
+        try {
+            await video.play();
+            reel.classList.remove("paused");
+        } catch (error) {
+            reel.classList.add("paused");
         }
+    }
+
+    // AUTO PLAY WHEN REEL IS VISIBLE
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            const reel = entry.target;
+            const video = reel.querySelector("video");
+
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+
+                if (video) {
+                    playReel(reel);
+                }
+
+            } else if (video) {
+
+                video.pause();
+                reel.classList.add("paused");
+
+            }
+
+        });
+
+    }, {
+        threshold: [0, 0.65, 1]
     });
-});
 
-
-/* SOUND */
-document.querySelectorAll(".sound-btn").forEach(button => {
-    button.addEventListener("click", () => {
-        const video = button.closest(".reel").querySelector("video");
-
-        video.muted = !video.muted;
-        button.textContent = video.muted ? "♫" : "🔊";
-
-        if (video.paused) {
-            video.play().catch(() => {});
-        }
+    reels.forEach(reel => {
+        observer.observe(reel);
     });
-});
 
 
-/* LIKE */
-document.querySelectorAll(".like").forEach(button => {
-    button.addEventListener("click", () => {
-        const liked = button.classList.toggle("liked");
-        button.nextElementSibling.textContent = liked ? "1" : "0";
-    });
-});
+    // VIDEO CLICK PLAY / PAUSE
+    allVideos.forEach(video => {
 
+        video.addEventListener("click", function () {
 
-/* FOLLOW */
-document.querySelectorAll(".follow-btn").forEach(button => {
-    button.addEventListener("click", () => {
-        const following = button.classList.toggle("following");
-        button.textContent = following ? "Following" : "Follow";
-    });
-});
+            const reel = video.closest(".reel");
 
+            if (video.paused) {
 
-/* COMMENTS */
-document.querySelectorAll(".comment").forEach(button => {
-    button.addEventListener("click", () => {
-        const comment = prompt("Write your comment:");
-
-        if (comment && comment.trim()) {
-            alert("Comment received locally!");
-        }
-    });
-});
-
-
-/* SHARE */
-document.querySelectorAll(".share, .share-page").forEach(button => {
-    button.addEventListener("click", async event => {
-        event.preventDefault();
-
-        if (navigator.share) {
-            try {
-                await navigator.share({
-                    title: "CYBERNAUT REELS",
-                    text: "Check out CYBERNAUT REELS!",
-                    url: location.href
+                video.play().then(() => {
+                    reel.classList.remove("paused");
+                }).catch(() => {
+                    reel.classList.add("paused");
                 });
-            } catch(error) {}
-        } else {
-            alert(location.href);
-        }
-    });
-});
 
+            } else {
 
-/* REPOST */
-document.querySelectorAll(".repost").forEach(button => {
-    button.addEventListener("click", () => {
-        alert("Repost feature will be connected later!");
-    });
-});
+                video.pause();
+                reel.classList.add("paused");
 
+            }
 
-/* SAVE */
-document.querySelectorAll(".save").forEach(button => {
-    button.addEventListener("click", () => {
-        const active = button.classList.toggle("active");
-        alert(active ? "Saved locally!" : "Removed from saved!");
-    });
-});
+        });
 
+        // VIDEO ERROR
+        video.addEventListener("error", function () {
+            const errorMessage =
+                video.closest(".reel").querySelector(".video-error");
 
-/* MORE */
-document.querySelectorAll(".more").forEach(button => {
-    button.addEventListener("click", () => {
-        alert("CYBERNAUT REELS options");
-    });
-});
+            if (errorMessage) {
+                errorMessage.style.display = "block";
+            }
+        });
 
+        video.addEventListener("playing", function () {
+            const errorMessage =
+                video.closest(".reel").querySelector(".video-error");
 
-/* PROFILE */
-document.querySelector(".profile-page").addEventListener("click", event => {
-    event.preventDefault();
-    alert("CYBERNAUT profile page coming soon!");
-});
+            if (errorMessage) {
+                errorMessage.style.display = "none";
+            }
+        });
 
-document.querySelector(".search-page").addEventListener("click", event => {
-    event.preventDefault();
-   
+        video.addEventListener("pause", function () {
+          
