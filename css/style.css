@@ -4328,3 +4328,171 @@ textarea,
     font-size: 12px;
     margin-top: 10px;
 }
+
+/* CYBERNAUT WHATSAPP CHANNEL */
+.connect-card.whatsapp {
+    border: 1px solid rgba(37, 211, 102, 0.35);
+}
+
+.connect-card.whatsapp .connect-icon {
+    color: #25D366;
+}
+
+.connect-card.whatsapp:hover {
+    border-color: #25D366;
+    box-shadow: 0 0 18px rgba(37, 211, 102, 0.2);
+}
+
+
+/* =========================================================
+   CYBERNAUT HUB — NEW YEAR 2027 THEME
+   Additive styles: existing dashboard styles remain intact.
+   ========================================================= */
+:root {
+    --ny-gold: #f5c451;
+    --ny-gold-soft: rgba(245, 196, 81, .22);
+}
+.cyber-logo, .topbar-emblem {
+    position: relative;
+}
+.cyber-logo::after, .topbar-emblem::after {
+    content: "🎉";
+    position: absolute;
+    top: -13px;
+    right: -12px;
+    z-index: 5;
+    font-size: 14px;
+    line-height: 1;
+    transform: rotate(15deg);
+    filter: drop-shadow(0 0 5px rgba(245,196,81,.65));
+}
+body.ny2027-theme .cyber-hero,
+body.ny2027-theme .welcome.cyber-hero {
+    border-color: rgba(245,196,81,.48);
+    box-shadow: 0 0 24px rgba(245,196,81,.10);
+}
+body.ny2027-theme .cyber-hero h1,
+body.ny2027-theme .cyber-hero .hero-title {
+    text-shadow: 0 0 18px rgba(245,196,81,.22);
+}
+body.ny2027-theme .topbar-emblem,
+body.ny2027-theme .cyber-logo {
+    border-color: rgba(245,196,81,.55);
+}
+.ny-home-countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 8px 13px;
+    border: 1px solid rgba(245,196,81,.45);
+    border-radius: 999px;
+    color: #f5d783;
+    background: rgba(10,20,14,.72);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+.ny-home-countdown strong { color: #fff0b8; font-variant-numeric: tabular-nums; }
+.ny-celebration-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 24px;
+    background: radial-gradient(ellipse at center, rgba(7,35,22,.91), rgba(1,5,4,.97) 72%);
+    animation: nyOverlayIn .7s ease both;
+}
+.ny-celebration-overlay[hidden] { display: none; }
+.ny-celebration-overlay canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.ny-celebration-content {
+    position: relative;
+    z-index: 2;
+    width: min(680px, 100%);
+    text-align: center;
+    color: #fff;
+}
+.ny-celebration-kicker {
+    color: #f5c451;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+}
+.ny-celebration-content h2 {
+    margin: 14px 0 8px;
+    color: #ffe49a;
+    font-size: clamp(38px, 10vw, 82px);
+    line-height: .98;
+    font-weight: 900;
+    letter-spacing: -.045em;
+    text-shadow: 0 0 22px rgba(245,196,81,.42);
+}
+.ny-celebration-content p {
+    margin: 12px auto 22px;
+    color: #d6e7d9;
+    font-size: clamp(14px, 3vw, 18px);
+}
+.ny-celebration-close {
+    border: 1px solid rgba(245,196,81,.7);
+    border-radius: 999px;
+    padding: 10px 20px;
+    color: #ffe49a;
+    background: rgba(12,31,20,.85);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+@keyframes nyOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+    .ny-celebration-overlay { animation: none; }
+}
+
+
+
+
+
+/* CYBERNAUT — CLEAN SANTA HAT */
+
+.topbar-emblem {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* Red hat */
+.topbar-emblem::before {
+    content: "";
+    position: absolute;
+    width: 78%;
+    height: 55%;
+    top: -27%;
+    left: 11%;
+    background: linear-gradient(135deg, #ff4b4b, #b90018);
+    clip-path: polygon(0 100%, 15% 55%, 43% 8%,
+                       72% 35%, 100% 100%);
+    transform: rotate(-12deg);
+    z-index: 20;
+}
+
+/* White fluffy brim */
+.topbar-emblem::after {
+    content: "";
+    position: absolute;
+    width: 82%;
+    height: 15%;
+    top: 12%;
+    left: 9%;
+    background: #fff;
+    border-radius: 20px;
+    transform: rotate(-12deg);
+    box-shadow: 0 2px 5px #0008;
+    z-index: 21;
+}
