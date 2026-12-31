@@ -893,3 +893,135 @@ document.addEventListener("DOMContentLoaded", function () {
     joinLiveBroadcast();
 
 });
+
+
+/* =========================================================
+   CYBERNAUT HUB — NEW YEAR 2027
+   Separate, lightweight module. Does not replace existing app logic.
+   Tanzania midnight: 2027-01-01 00:00 (UTC+3).
+   ========================================================= */
+(() => {
+    "use strict";
+    const TARGET = Date.parse("2026-12-31T21:00:00Z");
+    const now = () => Date.now();
+    const pad = n => String(n).padStart(2, "0");
+
+    function timeLeft() {
+        const ms = Math.max(0, TARGET - now());
+        const total = Math.floor(ms / 1000);
+        return {
+            days: Math.floor(total / 86400),
+            hours: Math.floor((total % 86400) / 3600),
+            minutes: Math.floor((total % 3600) / 60),
+            seconds: total % 60
+        };
+    }
+
+    function ensureHomeCountdown() {
+        const hero = document.querySelector(".cyber-hero");
+        if (!hero || document.querySelector(".ny-home-countdown")) return;
+        const el = document.createElement("div");
+        el.className = "ny-home-countdown";
+        el.innerHTML = '<span aria-hidden="true">✦</span><span>NEW YEAR 2027 IN</span> <strong>--:--:--</strong>';
+        const target = hero.querySelector("h1, .hero-title") || hero;
+        target.insertAdjacentElement("afterend", el);
+        const update = () => {
+            if (now() >= TARGET) {
+                el.innerHTML = '<span aria-hidden="true">✦</span><span>WELCOME TO 2027</span>';
+                return;
+            }
+            const t = timeLeft();
+            el.querySelector("strong").textContent =
+                (t.days ? t.days + "d " : "") + pad(t.hours) + ":" + pad(t.minutes) + ":" + pad(t.seconds);
+        };
+        update();
+        setInterval(update, 1000);
+    }
+
+    function fireworks(canvas, duration = 18000) {
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        let w = 0, h = 0, running = true, lastLaunch = 0;
+        const particles = [];
+        const colors = ["#f5c451", "#fff1b8", "#46e6a0", "#ffffff", "#72c8ff"];
+        const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            w = canvas.clientWidth; h = canvas.clientHeight;
+            canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+        const launch = () => {
+            const x = w * (.12 + Math.random() * .76);
+            const y = h * (.12 + Math.random() * .45);
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const count = 34;
+            for (let i = 0; i < count; i++) {
+                const a = Math.PI * 2 * i / count;
+                const speed = 1.1 + Math.random() * 3.1;
+                particles.push({ x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
+                    life: 45 + Math.random() * 28, max: 73, color });
+            }
+        };
+        const start = performance.now();
+        const frame = t => {
+            if (!running) return;
+            ctx.clearRect(0, 0, w, h);
+            if (t - lastLaunch > 550) { launch(); lastLaunch = t; }
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx; p.y += p.vy; p.vy += .025; p.vx *= .992; p.life--;
+                ctx.globalAlpha = Math.max(0, p.life / p.max);
+                ctx.fillStyle = p.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+            ctx.globalAlpha = 1;
+            if (t - start < duration) requestAnimationFrame(frame);
+            else {
+                running = false;
+                ctx.clearRect(0, 0, w, h);
+                window.removeEventListener("resize", resize);
+            }
+        };
+        requestAnimationFrame(frame);
+    }
+
+    function showCelebration() {
+        if (document.querySelector(".ny-celebration-overlay")) return;
+        document.body.classList.add("ny2027-theme");
+        const overlay = document.createElement("section");
+        overlay.className = "ny-celebration-overlay";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-label", "Happy New Year 2027");
+        overlay.innerHTML = `
+            <canvas aria-hidden="true"></canvas>
+            <div class="ny-celebration-content">
+                <div class="ny-celebration-kicker">CYBERNAUT HUB PRESENTS</div>
+                <h2>HAPPY NEW<br>YEAR 2027</h2>
+                <p>New year. New ideas. New digital frontiers.</p>
+                <button class="ny-celebration-close" type="button">ENTER CYBERNAUT HUB</button>
+            </div>`;
+        document.body.appendChild(overlay);
+        overlay.querySelector("button").addEventListener("click", () => overlay.remove());
+        fireworks(overlay.querySelector("canvas"));
+    }
+
+    function init() {
+        const isNewYearPage = /(^|\/)newyear\.html$/i.test(location.pathname);
+        if (now() >= TARGET) document.body.classList.add("ny2027-theme");
+        if (!isNewYearPage) ensureHomeCountdown();
+        if (now() >= TARGET) {
+            // Homepage celebration appears once per page load, including later visits.
+            showCelebration();
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, { once: true });
+    } else {
+        init();
+    }
+})();
