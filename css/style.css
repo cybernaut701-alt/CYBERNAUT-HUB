@@ -4496,3 +4496,38 @@ body.ny2027-theme .cyber-logo {
     box-shadow: 0 2px 5px #0008;
     z-index: 21;
 }
+
+
+/* CYBERNAUT HUB — 20 SLIDE ANIMATION */
+
+.hero-slideshow {
+    overflow: hidden;
+}
+
+.hero-slideshow .hero-slide {
+    opacity: 0;
+    animation: cyberHeroCycle 100s linear infinite;
+    animation-delay: calc(var(--i) * 5s);
+    background-position: center;
+    background-size: cover;
+}
+
+@keyframes cyberHeroCycle {
+    0%, 4% {
+        opacity: 1;
+    }
+
+    5%, 100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slideshow .hero-slide {
+        animation: none;
+    }
+
+    .hero-slideshow .hero-slide:first-child {
+        opacity: 1;
+    }
+}
